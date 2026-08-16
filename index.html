@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The SSC Scholars Official — Vocabulary Mock Register</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#eee6d3;
+    --ink:#1e2a44;
+    --ink-soft:#3f4a63;
+    --red:#a3312c;
+    --gold:#8a6d2f;
+    --line:#c9bb98;
+    --card:#f5efdf;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Zilla Slab',serif;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 34px, #00000006 35px),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .sheet{ position:relative; z-index:1; max-width:980px; margin:38px auto; padding:0 20px; }
+  .admit{ background:var(--card); border:1.5px solid var(--ink); box-shadow:6px 6px 0 var(--ink); position:relative; }
+  .admit-top{ display:flex; justify-content:space-between; align-items:center; padding:14px 24px; border-bottom:1.5px dashed var(--line); }
+  .admit-top .org{ display:flex; align-items:center; gap:10px; }
+  .admit-top .org i{ font-size:20px; color:var(--red); }
+  .admit-top .org-name{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-soft); font-weight:600; }
+  .admit-top .code{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ink-soft); border:1px solid var(--line); padding:4px 10px; }
+  .admit-body{ padding:38px 34px 30px; text-align:center; }
+  .eyebrow{ font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:3px; text-transform:uppercase; color:var(--red); margin-bottom:16px; }
+  .eyebrow::before, .eyebrow::after{ content:"— "; }
+  .eyebrow::after{ content:" —"; }
+  h1{ font-family:'Libre Caslon Text', serif; font-weight:700; font-size:clamp(28px,4.4vw,46px); line-height:1.15; letter-spacing:-.3px; }
+  h1 em{ font-style:italic; color:var(--red); }
+  .sub{ max-width:520px; margin:16px auto 0; color:var(--ink-soft); font-size:15px; line-height:1.65; }
+  .stamp{
+    position:absolute; top:26px; right:-14px; width:108px; height:108px; transform:rotate(11deg);
+    border:2.5px solid var(--red); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; color:var(--red);
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:1px; text-transform:uppercase;
+    text-align:center; line-height:1.5; font-weight:700; opacity:.85; mix-blend-mode:multiply;
+  }
+  .stamp span{ display:block; font-size:16px; letter-spacing:2px; margin:2px 0;}
+  .admit-foot{ display:flex; justify-content:space-between; padding:14px 24px; border-top:1.5px dashed var(--line); font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--ink-soft); letter-spacing:.5px; }
+  .admit-foot .fill{ border-bottom:1px solid var(--ink-soft); min-width:120px; display:inline-block; }
+
+  .register{ margin-top:34px; }
+  .register-head{
+    display:grid; grid-template-columns:90px 1fr 130px 44px; padding:0 6px 8px;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:1.5px;
+    color:var(--ink-soft); border-bottom:2px solid var(--ink);
+  }
+  .rows{ display:flex; flex-direction:column; }
+  .row{
+    display:grid; grid-template-columns:90px 1fr 130px 44px; align-items:center; padding:15px 6px;
+    text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line); position:relative; transition:background .2s;
+  }
+  .row:hover{ background:#ffffff88; }
+  .row:hover .roll{ color:var(--red); }
+  .row:hover .go i{ transform:translateX(4px); }
+  .row:hover .bubble{ background:var(--red); border-color:var(--red); }
+  .row:hover .bubble::after{ opacity:1; transform:scale(1); }
+
+  .roll{ font-family:'JetBrains Mono',monospace; font-weight:600; font-size:13px; color:var(--ink-soft); transition:color .2s; }
+  .title-cell .name{ font-family:'Libre Caslon Text',serif; font-weight:700; font-size:17px; }
+  .title-cell .meta{ font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--ink-soft); letter-spacing:.5px; margin-top:2px; }
+  .status{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:var(--gold); }
+  .go{ display:flex; justify-content:flex-end; }
+  .go i{ color:var(--ink-soft); font-size:14px; transition:transform .25s; }
+  .bubble{ width:15px;height:15px;border-radius:50%; border:1.5px solid var(--ink-soft); position:relative; transition:all .2s; }
+  .bubble::after{ content:""; position:absolute; inset:3px; border-radius:50%; background:var(--card); opacity:0; transform:scale(.4); transition:all .2s; }
+
+  footer{
+    max-width:980px; margin:40px auto 70px; padding:0 20px; display:flex; justify-content:space-between;
+    align-items:center; flex-wrap:wrap; gap:10px; font-family:'JetBrains Mono',monospace; font-size:11px;
+    color:var(--ink-soft); letter-spacing:.5px;
+  }
+  footer a{ color:var(--red); text-decoration:none; }
+
+  @media(max-width:620px){
+    .register-head{ grid-template-columns:56px 1fr 34px; }
+    .register-head span:nth-child(3){ display:none; }
+    .row{ grid-template-columns:56px 1fr 34px; padding:14px 4px;}
+    .status{ display:none; }
+    .stamp{ display:none; }
+    .admit-body{ padding:30px 18px 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <div class="admit">
+    <div class="admit-top">
+      <div class="org">
+        <i class="fa-solid fa-stamp"></i>
+        <div class="org-name">The SSC Scholars Official</div>
+      </div>
+      <div class="code">REG NO. VMS-2026</div>
+    </div>
+
+    <div class="admit-body">
+      <div class="stamp">VERIFIED<span>✓ 33</span>MOCKS</div>
+      <div class="eyebrow">Vocabulary Mock Series</div>
+      <h1>Answer sheet issued.<br>Now go <em>earn the marks.</em></h1>
+      <p class="sub">33 vocabulary mocks, registered below like an exam roll list. Pick your roll number — the paper opens in a fresh tab, so this register stays right where you left it.</p>
+    </div>
+
+    <div class="admit-foot">
+      <div>Candidate status: <span class="fill">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+      <div>Papers available: 33 / 33</div>
+    </div>
+  </div>
+
+  <div class="register">
+    <div class="register-head">
+      <span>Roll No.</span>
+      <span>Paper</span>
+      <span>Status</span>
+      <span></span>
+    </div>
+    <div class="rows" id="rows"></div>
+  </div>
+
+  <footer>
+    <span>Issued by <a href="https://t.me/thesscscholarsofficial" target="_blank">t.me/thesscscholarsofficial</a></span>
+    <span>Tap a row to open the paper in a new tab</span>
+  </footer>
+
+</div>
+
+<script>
+  const total = 33;
+  const rows = document.getElementById('rows');
+  for(let i=1;i<=total;i++){
+    const a = document.createElement('a');
+    a.href = `ENG_MADH_VOCAB_${i}.html`;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.className = 'row';
+    const roll = `VMS-${String(i).padStart(3,'0')}`;
+    a.innerHTML = `
+      <div class="roll">${roll}</div>
+      <div class="title-cell">
+        <div class="name">Vocabulary Mock ${i}</div>
+        <div class="meta">SSC · English · Set ${String(i).padStart(2,'0')}</div>
+      </div>
+      <div class="status">Ready</div>
+      <div class="go"><span class="bubble"></span></div>
+    `;
+    rows.appendChild(a);
+  }
+</script>
+</body>
+</html>

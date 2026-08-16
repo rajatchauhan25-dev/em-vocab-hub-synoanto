@@ -1,0 +1,5063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENG MADH VOCAB 17</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #1e40af;
+            --success: #059669;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --border: #d1d5db;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        
+        /* Welcome Screen Styles */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg);
+            z-index: 1000;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+        
+        .welcome-screen.hidden {
+            display: none;
+        }
+        
+        .welcome-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+            margin: 20px auto;
+        }
+        
+        .welcome-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-header h1 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .test-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .detail-item {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .detail-label {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .section-info {
+            margin-bottom: 25px;
+        }
+        
+        .section-info h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .section-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        .section-table th,
+        .section-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+        
+        .section-table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .subsec-container {
+            margin-top: 8px;
+            padding-left: 15px;
+        }
+        
+        .subsec-row {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        
+        .welcome-instructions {
+            background: #fef3c7;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-instructions h3 {
+            color: var(--warning);
+            margin-bottom: 12px;
+        }
+        
+        .welcome-instructions ul {
+            padding-left: 20px;
+        }
+        
+        .welcome-instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .welcome-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .start-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .start-btn:hover {
+            background: #1e3a8a;
+        }
+        
+        .channel-link {
+            color: var(--primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        
+        .channel-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* CBT Exam Interface */
+        .exam-container {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+        }
+        
+        .exam-container.active {
+            display: flex;
+        }
+        
+        /* Top Header */
+        .exam-header {
+            background: var(--primary);
+            color: white;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .exam-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .exam-timer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .timer-box {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        /* Candidate Info Bar */
+        .candidate-bar {
+            background: white;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        
+        .candidate-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .candidate-photo {
+            width: 50px;
+            height: 50px;
+            border-radius: 4px;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--text-light);
+            border: 2px solid var(--border);
+        }
+        
+        .candidate-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .candidate-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .candidate-id {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .section-badge {
+            background: var(--success);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        /* Main Content Area - FIXED LAYOUT */
+        .exam-main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        /* Question Area with separate scroll */
+        .question-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+            min-width: 0;
+        }
+        
+        .question-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 6px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transform-origin: top left;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--bg);
+        }
+        
+        .question-number {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .question-marks {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        
+        .lang-toggle {
+            display: flex;
+            gap: 5px;
+            background: var(--bg);
+            padding: 3px;
+            border-radius: 4px;
+        }
+        
+        .lang-btn {
+            padding: 6px 15px;
+            border: none;
+            background: transparent;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .lang-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .comprehension {
+            background: #eff6ff;
+            border-left: 3px solid var(--primary);
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .comprehension h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .question-text {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+        
+        .option:hover:not(.submitted) {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        
+        .option.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        
+        .option.correct {
+            border-color: var(--success);
+            background: #d1fae5;
+        }
+        
+        .option.wrong {
+            border-color: var(--danger);
+            background: #fee2e2;
+        }
+        
+        .option-indicator {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            margin-right: 10px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+        
+        .option.selected .option-indicator {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+        
+        .option.correct .option-indicator {
+            border-color: var(--success);
+            background: var(--success);
+            color: white;
+        }
+        
+        .option.wrong .option-indicator {
+            border-color: var(--danger);
+            background: var(--danger);
+            color: white;
+        }
+        
+        .option-text {
+            flex: 1;
+            font-size: 13.5px;
+        }
+        
+        .solution-box {
+            background: #d1fae5;
+            border-left: 3px solid var(--success);
+            padding: 10px 12px;
+            margin-top: 12px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .solution-box.show {
+            display: block;
+        }
+        
+        .solution-header {
+            color: var(--success);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .solution-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        
+        /* Navigation Controls - FIXED AT BOTTOM OF QUESTION AREA */
+        .navigation-bar {
+            background: white;
+            padding: 10px 15px;
+            border-top: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .btn-prev {
+            background: var(--bg);
+            color: var(--text);
+        }
+        
+        .btn-next {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-review {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-review.marked {
+            background: #92400e;
+        }
+        
+        .btn-submit {
+            background: var(--success);
+            color: white;
+        }
+        
+        .progress-info {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        
+        /* Question Navigator Sidebar - SEPARATE SCROLL */
+        .navigator-sidebar {
+            width: 300px;
+            background: white;
+            border-left: 1px solid var(--border);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .navigator-header {
+            padding: 15px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            color: var(--text);
+            flex-shrink: 0;
+        }
+        
+        .navigator-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            padding: 15px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        
+        .nav-question {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            background: white;
+        }
+        
+        .nav-question:hover {
+            background: var(--bg);
+        }
+        
+        .nav-question.current {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .nav-question.answered {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        
+        .nav-question.review {
+            background: var(--warning);
+            color: white;
+            border-color: var(--warning);
+        }
+        
+        .nav-question.wrong {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+        
+        .nav-question.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        
+        .navigator-legend {
+            padding: 15px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            flex-shrink: 0;
+            background: white;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        
+        /* Question Palette collapse (added) */
+        .navigator-sidebar.collapsed {
+            width: 0 !important;
+            min-width: 0 !important;
+            padding: 0;
+            border: none;
+            overflow: hidden;
+        }
+        
+        .navigator-sidebar.collapsed > * {
+            display: none;
+        }
+        
+        .toolbar-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .zoom-level {
+            font-size: 12px;
+            color: var(--text-light);
+            min-width: 34px;
+            text-align: center;
+            user-select: none;
+        }
+        
+        #togglePaletteBtn.active-hide {
+            background: var(--warning);
+            color: white;
+        }
+        
+        /* Mobile Navigator Panel */
+        .mobile-navigator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            z-index: 999;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            overflow-y: auto;
+        }
+        
+        .mobile-navigator.open {
+            transform: translateY(0);
+        }
+        
+        .mobile-nav-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-nav {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Result Modal */
+        .result-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .result-modal.show {
+            display: flex;
+        }
+        
+        .result-container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .result-header h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .result-score {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--success);
+        }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .result-stat {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .result-stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .result-stat-label {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .result-stat.correct .result-stat-value {
+            color: var(--success);
+        }
+        
+        .result-stat.incorrect .result-stat-value {
+            color: var(--danger);
+        }
+        
+        .section-results {
+            margin-bottom: 25px;
+        }
+        
+        .section-results h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .section-results-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .section-results-table th,
+        .section-results-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+        
+        .section-results-table th {
+            background: var(--bg);
+            font-weight: 600;
+        }
+        
+        .section-results-table .subsection-row {
+            background: #f9fafb;
+            font-size: 13px;
+        }
+        
+        .section-results-table .subsection-row td:first-child {
+            padding-left: 30px;
+        }
+        
+        .result-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .result-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn-close {
+            background: var(--bg);
+            color: var(--text);
+        }
+        
+        .btn-review-ans {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (min-width: 1024px) {
+            .navigator-sidebar {
+                display: flex;
+            }
+            
+            .mobile-only {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 1023px) {
+            .desktop-only {
+                display: none;
+            }
+            
+            .navigation-bar {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .question-scroll {
+                padding: 15px;
+            }
+            
+            .question-card {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .exam-header {
+                padding: 10px 15px;
+            }
+            
+            .exam-title {
+                font-size: 14px;
+            }
+            
+            .timer-box {
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+            
+            .candidate-bar {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            
+            .nav-btn {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+            
+            .navigator-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .result-container {
+                padding: 20px;
+            }
+            
+            .section-results-table {
+                font-size: 13px;
+            }
+            
+            .section-results-table th,
+            .section-results-table td {
+                padding: 8px;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .exam-header,
+            .candidate-bar,
+            .navigation-bar,
+            .navigator-sidebar,
+            .mobile-navigator {
+                display: none !important;
+            }
+            
+            .question-scroll {
+                padding: 0;
+            }
+            
+            .question-card {
+                page-break-inside: avoid;
+                margin-bottom: 30px;
+                border: 1px solid var(--border);
+            }
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        table, th, td {
+            border: 1px solid var(--border);
+        }
+        
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-container">
+            <div class="welcome-header">
+                <h1><i class="fas fa-graduation-cap"></i> pundits</h1>
+                <p>Computer Based Test</p>
+            </div>
+            
+            <div class="test-details">
+                <div class="detail-item">
+                    <div class="detail-label">Test ID</div>
+                    <div class="detail-value">100017</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Total Questions</div>
+                    <div class="detail-value">200</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Total Marks</div>
+                    <div class="detail-value">400.0</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Duration</div>
+                    <div class="detail-value">90 mins</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Marking Scheme</div>
+                    <div class="detail-value">+2.0 / -0.5</div>
+                </div>
+            </div>
+            
+            
+        <div class="section-info">
+            <h3><i class="fas fa-layer-group"></i> Section Details</h3>
+            <table class="section-table">
+                <thead>
+                    <tr>
+                        <th>Section Name</th>
+                        <th>Questions</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td><strong>English</strong></td>
+                <td>Q1 - Q200</td>
+                <td>90 mins</td>
+            </tr>
+                </tbody>
+            </table>
+        </div>
+        
+            
+            <div class="welcome-actions">
+                <button class="start-btn" id="startBtn">
+                    <i class="fas fa-play"></i> Start Test
+                </button>
+                <a href="https://t.me/mocks_wallah_again" target="_blank" class="channel-link">
+                    <i class="fab fa-telegram"></i> Join Channel
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Exam Interface -->
+    <div class="exam-container" id="examContainer">
+        <!-- Top Header -->
+        <div class="exam-header">
+            <div class="exam-title">pundits</div>
+            <div class="exam-timer">
+                <div class="timer-box" id="mainTimer">60:00</div>
+                <button class="nav-btn btn-submit mobile-only" id="submitBtn">Submit</button>
+            </div>
+        </div>
+        
+        <!-- Candidate Info Bar -->
+        <div class="candidate-bar">
+            <div class="candidate-info">
+                <div class="candidate-photo">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="candidate-details">
+                    <div class="candidate-name">Candidate</div>
+                    <div class="candidate-id">Test ID: 81810</div>
+                </div>
+            </div>
+            <div class="section-badge" id="sectionBadge">
+                <span id="sectionName"></span>
+                <span id="sectionTimer"></span>
+            </div>
+            <div class="toolbar-controls">
+                <button class="nav-btn" id="zoomOutBtn" type="button" title="Zoom Out">
+                    <i class="fas fa-magnifying-glass-minus"></i>
+                </button>
+                <span class="zoom-level" id="zoomLevelDisplay">100%</span>
+                <button class="nav-btn" id="zoomInBtn" type="button" title="Zoom In">
+                    <i class="fas fa-magnifying-glass-plus"></i>
+                </button>
+                <button class="nav-btn desktop-only" id="togglePaletteBtn" type="button" title="Show/Hide Question Palette">
+                    <i class="fas fa-table-columns"></i>
+                </button>
+                <button class="nav-btn" id="fullscreenBtn" type="button" title="Toggle Fullscreen">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="exam-main">
+            <!-- Question Area -->
+            <div class="question-area">
+                <div class="question-scroll">
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div>
+                                <div class="question-number" id="questionNum">Question 1 of 100</div>
+                                <div class="question-marks" id="questionMarks">Marks: 2.0</div>
+                            </div>
+                            <div class="lang-toggle">
+                                <button class="lang-btn active" id="engBtn">English</button>
+                                <button class="lang-btn" id="hinBtn">हिंदी</button>
+                            </div>
+                        </div>
+                        
+                        <div class="comprehension" id="comprehension" style="display:none;">
+                            <h4><i class="fas fa-book-open"></i> Comprehension</h4>
+                            <div id="comprehensionText"></div>
+                        </div>
+                        
+                        <div class="question-text" id="questionText"></div>
+                        
+                        <div class="options-list" id="optionsList"></div>
+                        
+                        <div class="solution-box" id="solutionBox">
+                            <div class="solution-header">
+                                <i class="fas fa-lightbulb"></i> Solution
+                            </div>
+                            <div class="solution-stats" id="solutionStats"></div>
+                            <div id="solutionText"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Bar inside Question Area -->
+                <div class="navigation-bar">
+                    <button class="nav-btn btn-prev" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    
+                    <div class="progress-info">
+                        <div id="progressText">Question 1 of 100</div>
+                        <div style="font-size:11px;margin-top:4px">
+                            Answered: <span id="answeredCount">0</span> | 
+                            <a href="https://t.me/mocks_wallah_again" style="color:var(--primary)">Mocks Wallah</a>
+                        </div>
+                    </div>
+                    
+                    <button class="nav-btn btn-review" id="reviewBtn">
+                        <i class="fas fa-flag"></i>
+                    </button>
+                    
+                    <button class="nav-btn mobile-only" id="navigatorBtn">
+                        <i class="fas fa-th"></i> Questions
+                    </button>
+                    
+                    <button class="nav-btn btn-submit desktop-only" id="submitBtnDesktop">Submit</button>
+                    
+                    <button class="nav-btn btn-next" id="nextBtn">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Desktop Navigator Sidebar -->
+            <div class="navigator-sidebar desktop-only">
+                <div class="navigator-header">Question Navigator</div>
+                <div class="navigator-grid" id="desktopNav"></div>
+                <div class="navigator-legend">
+                    <div class="legend-item">
+                        <div class="legend-box" style="background:var(--success)"></div>
+                        <span>Answered</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box" style="background:var(--warning)"></div>
+                        <span>Marked for Review</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box" style="background:var(--danger)"></div>
+                        <span>Incorrect</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box" style="background:white;border:2px solid var(--border)"></div>
+                        <span>Not Visited</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile Navigator Panel -->
+    <div class="mobile-navigator" id="mobileNav">
+        <div class="mobile-nav-header">
+            <h3>Question Navigator</h3>
+            <button class="close-nav" id="closeNav">&times;</button>
+        </div>
+        <div class="navigator-grid" id="mobileNavGrid"></div>
+        <div class="navigator-legend">
+            <div class="legend-item">
+                <div class="legend-box" style="background:var(--success)"></div>
+                <span>Answered</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box" style="background:var(--warning)"></div>
+                <span>Marked for Review</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box" style="background:var(--danger)"></div>
+                <span>Incorrect</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box" style="background:white;border:2px solid var(--border)"></div>
+                <span>Not Visited</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Result Modal -->
+    <div class="result-modal" id="resultModal">
+        <div class="result-container">
+            <div class="result-header">
+                <h2>Test Completed!</h2>
+                <div class="result-score" id="resultScore">0/200.0</div>
+            </div>
+            
+            <div class="result-grid">
+                <div class="result-stat correct">
+                    <div class="result-stat-value" id="correctCount">0</div>
+                    <div class="result-stat-label">Correct</div>
+                </div>
+                <div class="result-stat incorrect">
+                    <div class="result-stat-value" id="incorrectCount">0</div>
+                    <div class="result-stat-label">Incorrect</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-stat-value" id="unattemptedCount">0</div>
+                    <div class="result-stat-label">Unattempted</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-stat-value" id="timeTaken">0</div>
+                    <div class="result-stat-label">Minutes</div>
+                </div>
+            </div>
+            
+            <div class="section-results" id="sectionResults" style="display:none;">
+                <h3>Section-wise Performance</h3>
+                <table class="section-results-table" id="sectionResultsTable">
+                    <thead>
+                        <tr>
+                            <th>Section</th>
+                            <th>Attempted</th>
+                            <th>Correct</th>
+                            <th>Wrong</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sectionResultsBody"></tbody>
+                </table>
+            </div>
+            
+            <div class="result-actions">
+                <button class="result-btn btn-close" id="closeResult">Close</button>
+                <button class="result-btn btn-review-ans" id="reviewAnswers">Review Answers</button>
+                <button class="result-btn btn-review-ans" id="printAnswerKeyBtn"><i class="fas fa-print"></i> Print Answer Key</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const questions = [
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>To ensure the project's success, it was necessary to <strong>align</strong> the team's objectives with the company's strategic goals.",
+    "comp": "",
+    "options": [
+      "Mitigate",
+      "Envisage",
+      "Adjust",
+      "Alleviate"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>C) Align</strong> (with) (verb) – Adjust, coordinate, match, bring in line, synchronize के अनुरूप करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The writer's latest novel received much <strong>criticism</strong> due to its complex plot and character development.",
+    "comp": "",
+    "options": [
+      "Disapproval",
+      "Deceive",
+      "Describe",
+      "Ridicule"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Criticism</strong> (noun) – Disapproval, critique, objection, analysis आलोचना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>Completing the report by the deadline proved to be an <strong>onerous</strong> task given the extensive research required.",
+    "comp": "",
+    "options": [
+      "Imagine",
+      "Appraise",
+      "Assess",
+      "Burdensome"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>D) Onerous</strong> (adjective) – Burdensome, demanding, heavy, strenuous, taxing कष्टदायक",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>To make the spice mix less intense, the chef decided to <strong>dilute</strong> it with additional ingredients.",
+    "comp": "",
+    "options": [
+      "Amend",
+      "Weaken",
+      "Revolt",
+      "Neglect"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Dilute</strong> (verb) – Weaken, reduce, lessen, diminish, thin out कम करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>Innovative companies <strong>tap</strong> into new technologies to gain a competitive edge in the market.",
+    "comp": "",
+    "options": [
+      "Admirable",
+      "Adamant",
+      "Utilize",
+      "Ambiguous"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>C) Tap</strong> (verb) – Utilize, access, make use of, draw upon, exploit उपयोग करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The government planned to <strong>address</strong> the housing crisis by building more affordable homes.",
+    "comp": "",
+    "options": [
+      "Contemptible",
+      "Tackle",
+      "Extend",
+      "Abhorrent"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Address</strong> (verb) – Tackle, deal with, handle, focus on समाधान करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>It's <strong>imperative</strong> for everyone to follow the new safety protocols to ensure workplace security.",
+    "comp": "",
+    "options": [
+      "Necessity",
+      "Curtail",
+      "Abate",
+      "Recede"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Imperative</strong> (noun) – Necessity, essential, urgent need, requirement अत्यावश्यक",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>Many corporations have <strong>offshore</strong> accounts to benefit from lower taxes.",
+    "comp": "",
+    "options": [
+      "Flexibility",
+      "Elasticity",
+      "External",
+      "Courage"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>C) Offshore</strong> (adjective) – External, overseas, foreign, situated abroad विदेशी",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The museum's new exhibit showcases a <strong>vast</strong> collection of artifacts from ancient civilizations.",
+    "comp": "",
+    "options": [
+      "Redundant",
+      "Essential",
+      "Superfluous",
+      "Huge"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>D) Vast</strong> (adjective) – Huge, immense, large, extensive, massive विशाल",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>There was clear evidence of <strong>manipulation</strong> in how the data was presented in the report, leading to misleading conclusions.",
+    "comp": "",
+    "options": [
+      "Exploitation",
+      "Illicit",
+      "Ethical",
+      "Prohibited"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Manipulation</strong> (noun) – Exploitation, control, misuse, handling inappropriately हेरफेर",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word</strong></p> <p>The artist created a <strong>miniature</strong> version of the famous sculpture, showcasing incredible detail on a small scale.",
+    "comp": "",
+    "options": [
+      "Sectarian",
+      "Tiny",
+      "Cautiously",
+      "Hint"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Miniature</strong> (adjective) – Small-scale, tiny, minute, diminutive, scaled-down लघु",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word</strong></p> <p>After hours of searching, she managed to <strong>retrieve</strong> her lost wallet from the depths of the couch cushions.",
+    "comp": "",
+    "options": [
+      "Constraint",
+      "Majoritarian",
+      "Recover",
+      "Indeed"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>C) Retrieve</strong> (verb) – Recover, regain, reclaim, fetch, get back पुनः प्राप्त करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word</strong></p> <p>The team's hard work and dedication finally came to <strong>fruition</strong> when they successfully launched their new product.",
+    "comp": "",
+    "options": [
+      "Coherent",
+      "Realization",
+      "Enforcement",
+      "Prowess"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Fruition</strong> (noun) – Realization, achievement, fulfillment, completion, materialization साकार होना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word</strong></p> <p>There is a significant <strong>disparity</strong> in income levels between the rich and the poor in many countries.",
+    "comp": "",
+    "options": [
+      "Ultimate",
+      "Stake",
+      "Regulator",
+      "Inequality"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>D) Disparity</strong> (noun) – Inequality, difference, discrepancy, gap, divergence अंतर",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word</strong></p> <p>He remained <strong>sceptical</strong> about the new policy, questioning its effectiveness and potential impact.",
+    "comp": "",
+    "options": [
+      "Doubtful",
+      "Raft",
+      "Tweak",
+      "Capricious"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Sceptical</strong> (adjective) – Doubtful, dubious, uncertain, suspicious, questioning संदेहास्पद",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word</strong></p> <p>Speaking in front of a large audience can be quite <strong>intimidating</strong> for many people, causing anxiety and fear.",
+    "comp": "",
+    "options": [
+      "Obfuscation",
+      "Strengthen",
+      "Diverge",
+      "Frightening"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>D) Intimidating</strong> (adjective) – Frightening, daunting, unnerving, overawing, threatening भयभीत करने वाला",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word</strong></p> <p>The buffet offered a <strong>plethora</strong> of food options, leaving everyone overwhelmed by the abundance.",
+    "comp": "",
+    "options": [
+      "Trigger",
+      "Abundance",
+      "Mandate",
+      "Pluralism"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Plethora</strong> (noun) – Abundance, excess, profusion, surfeit, overflow अधिकता",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word</strong></p> <p>The athlete's performance was a <strong>sheer</strong> display of strength and skill, leaving the audience in awe.",
+    "comp": "",
+    "options": [
+      "Elite",
+      "Yield",
+      "Pure",
+      "Heartening"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>C) Sheer</strong> (adjective) – Pure, absolute, unmitigated, utter, stark पूर्ण",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word</strong></p> <p>It takes a lot of <strong>grit</strong> to overcome obstacles and achieve one's goals despite numerous challenges.",
+    "comp": "",
+    "options": [
+      "Courage",
+      "Salience",
+      "Statistic",
+      "Recruit"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Grit</strong> (noun) – Courage, determination, resolve, fortitude, perseverance दृढ़ता",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word</strong></p> <p>As a friendly <strong>gesture</strong>, she brought homemade cookies to the new neighbors.",
+    "comp": "",
+    "options": [
+      "Interlocutor",
+      "Substantive",
+      "Intake",
+      "Action"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>D) Gesture</strong> (noun) – Action, movement, sign, indication, expression संकेत",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>The <ins><strong>scorching</strong> </ins>heat made it unbearable to stay outside for long.",
+    "comp": "",
+    "options": [
+      "Freezing",
+      "Blistering",
+      "Mild",
+      "Pleasant"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Synonym: Blistering</strong> (adjective) – Extremely hot. (तपता हुआ)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The committee reached <ins><strong>unanimity</strong> </ins>on the new policy, showing complete agreement among all members.",
+    "comp": "",
+    "options": [
+      "Disagreement",
+      "Harmony",
+      "Unity",
+      "Consensus"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym: Disagreement</strong> (noun) – Conflict, Discord, Dissent, Difference (मतभेद)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined phrasal verb.</strong></p> <p>Rising costs continue to <ins><strong>eat into</strong> </ins>the company’s profits, reducing its overall revenue.",
+    "comp": "",
+    "options": [
+      "Erode",
+      "Increase",
+      "Boost",
+      "Expand"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Synonym: Erode</strong> (verb) – Gradually wear away. (कम करना)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The experts <ins><strong>concur</strong> </ins>on the need for stricter environmental laws to combat pollution.",
+    "comp": "",
+    "options": [
+      "Agree",
+      "Harmonize",
+      "Disagree",
+      "Assent"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym: Disagree</strong> (verb) – Differ, Conflict, Oppose, Dispute (असहमत होना)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>The old building was <ins><strong>retrofitted</strong> </ins>with modern amenities to meet safety standards.",
+    "comp": "",
+    "options": [
+      "Discard",
+      "Damage",
+      "Upgrade",
+      "Neglect"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Synonym: Upgrade</strong> (verb) – Improve by adding new features. (सुधारना)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>It was <ins><strong>evident</strong> </ins>from his expression that he was not happy with the decision.",
+    "comp": "",
+    "options": [
+      "Obvious",
+      "Hidden",
+      "Clear",
+      "Apparent"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym: Hidden</strong> (adjective) – Concealed, Obscure, Unclear, Invisible (छिपा हुआ)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>The <ins><strong>nascent</strong> </ins>startup showed great potential with its innovative approach.",
+    "comp": "",
+    "options": [
+      "Declining",
+      "Established",
+      "Fading",
+      "Emerging"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym: Emerging</strong> (adjective) – Coming into existence. (उभरता हुआ)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The project was <ins><strong>inordinately</strong> </ins>delayed due to unforeseen complications.",
+    "comp": "",
+    "options": [
+      "Moderately",
+      "Excessively",
+      "Extremely",
+      "Unduly"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym: Moderately</strong> (adverb) – Reasonably, Fairly, Slightly (संयमित रूप से)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>From a financial <ins><strong>standpoint</strong></ins>, the investment seems risky but rewarding in the long run.",
+    "comp": "",
+    "options": [
+      "Perspective",
+      "Emotion",
+      "Confusion",
+      "Bias"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Synonym: Perspective</strong> (noun) – A particular way of viewing things. (दृष्टिकोण)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>Their opinions were <ins><strong>divergent</strong></ins>, making it difficult to find a common solution to the problem.",
+    "comp": "",
+    "options": [
+      "Contrary",
+      "Conflicting",
+      "Disparate",
+      "Similar"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym: Similar</strong> (adjective) – Alike, Comparable, Identical, Uniform (समान)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The explorers had to <strong>traverse</strong> the dense forest and navigate through treacherous terrain.",
+    "comp": "",
+    "options": [
+      "Knotted",
+      "Strange",
+      "Navigate",
+      "Abnormal"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>C) Traverse</strong> (verb) – Cross, travel over, journey through, navigate, pass through पार करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p><strong>Phobia</strong> of heights often leads to extreme anxiety and apprehension, making it difficult to look down from tall buildings.",
+    "comp": "",
+    "options": [
+      "Dangerous",
+      "Bravery",
+      "Barren",
+      "Pure"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym</strong>: <strong>Bravery</strong> (noun) – Courageous behavior or character, valor, fearlessness, audacity. साहस",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The poet was invited to <strong>recite</strong> his latest poem, as he is known for his ability to narrate beautifully.",
+    "comp": "",
+    "options": [
+      "Proclaim",
+      "Deliver",
+      "Tangled",
+      "Declare"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Recite</strong> (verb) – Deliver, declaim, narrate, speak, repeat सुनाना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The king decided to <strong>abdicate</strong> the throne, choosing to relinquish his powers for a peaceful life.",
+    "comp": "",
+    "options": [
+      "Usual",
+      "Accept",
+      "Mundane",
+      "Common"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym</strong>: <strong>Accept</strong> (verb) – Consent to receive something, agree to take, adopt. स्वीकार करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>It’s hard to <strong>fathom</strong> why some people grasp complex mathematical problems so quickly.",
+    "comp": "",
+    "options": [
+      "Comprehend",
+      "Oppose",
+      "Produce",
+      "Conceal"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Fathom</strong> (verb) – Comprehend, understand, grasp, discern, perceive समझना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>She felt <strong>envious</strong> of her friend’s new job, and the jealous thoughts started affecting her mood.",
+    "comp": "",
+    "options": [
+      "Frugal",
+      "Languid",
+      "Sluggish",
+      "Content"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym</strong>: <strong>Content</strong> (adjective) – In a state of peaceful happiness, satisfied. संतुष्ट",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>To <strong>accomplish</strong> his dreams, he had to achieve several milestones and overcome many challenges.",
+    "comp": "",
+    "options": [
+      "Orderly",
+      "Regulated",
+      "Organized",
+      "Achieve"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>D) Accomplish</strong> (verb) – Achieve, complete, fulfill, realize, succeed संपन्न करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The boy’s <strong>stutter</strong> made him feel embarrassed, but he overcame his hesitancy with regular practice.",
+    "comp": "",
+    "options": [
+      "Brisk",
+      "Exceptional",
+      "Fluency",
+      "Quick"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym</strong>: <strong>Fluency</strong> (noun) – The ability to express oneself easily and articulately, smoothness. धाराप्रवाह",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>Her strong <strong>conviction</strong> in justice was a belief that she upheld throughout her career.",
+    "comp": "",
+    "options": [
+      "Despair",
+      "Assurance",
+      "Conventional",
+      "Natural"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Conviction</strong> (noun) – Belief, certainty, assurance, confidence, faith दृढ़ विश्वास",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The fallen tree <strong>hindered</strong> the flow of traffic and caused a delay in reaching the destination.",
+    "comp": "",
+    "options": [
+      "Facilitate",
+      "Productive",
+      "Sordid",
+      "Renounce"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym</strong>: <strong>Facilitate</strong> (verb) – To make an action or process easier, assist, promote. सहायता करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>Faced with the <strong>dilemma</strong> of choosing between a stable job and pursuing his dreams, he spent weeks in deep contemplation.",
+    "comp": "",
+    "options": [
+      "Chief",
+      "Predicament",
+      "Receiver",
+      "Carrier"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Dilemma</strong> (noun) – Predicament, quandary, problem, difficulty, impasse द्विधा",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The tension in the room was <strong>palpable</strong> as the jury delivered their verdict, with every eye fixed on the accused.",
+    "comp": "",
+    "options": [
+      "Noticeable",
+      "Ambassador",
+      "Delighted",
+      "Envoy"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Palpable</strong> (adjective) – Noticeable, tangible, evident, perceptible, apparent स्पष्ट",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>Even though she was usually <strong>diffident</strong> in meetings, today she spoke with a surprising confidence about her ideas.",
+    "comp": "",
+    "options": [
+      "Sad",
+      "Confused",
+      "Shy",
+      "Angry"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>C) Diffident</strong> (adjective) – Shy, hesitant, insecure, unconfident, timid संकोची",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The instructions for assembling the furniture were so <strong>convoluted</strong> that it took hours to understand just the first step.",
+    "comp": "",
+    "options": [
+      "Disturb",
+      "Love",
+      "Baby",
+      "Complicated"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>D) Convoluted</strong> (adjective) – Complicated, complex, intricate, tangled, involved जटिल",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>Despite the chef's efforts, the critics found the new dish <strong>unpalatable</strong> and harshly criticized its flavor profile.",
+    "comp": "",
+    "options": [
+      "Lullaby",
+      "Unpleasant",
+      "Impediment",
+      "Obstacle"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Unpalatable</strong> (adjective) – Unpleasant, distasteful, disagreeable, unacceptable, unappealing अप्रिय",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The coach did not hesitate to <strong>upbraid</strong> the player for his lack of effort during the practice session, making his disappointment clear to all.",
+    "comp": "",
+    "options": [
+      "Scold",
+      "Benefit",
+      "Experiment",
+      "Pedestrian"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Upbraid</strong> (verb) – Scold, reprimand, rebuke, criticize, admonish फटकारना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>His habitual <strong>tardiness</strong> became a significant issue, causing frustration among his team members who were always on time.",
+    "comp": "",
+    "options": [
+      "Purchase",
+      "Embrace",
+      "Lateness",
+      "Fold"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>C) Tardiness</strong> (noun) – Lateness, delay, slowness, unpunctuality, procrastination विलंब",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>She couldn't help but <strong>envy</strong> her colleague's natural ability to charm everyone in the room effortlessly.",
+    "comp": "",
+    "options": [
+      "Control",
+      "Eccentricity",
+      "Grip",
+      "Covet"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>D) Envy</strong> (verb) – Covet, desire, resent, begrudge, be jealous of ईर्ष्या करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>On a quiet evening, he would <strong>contemplate</strong> the stars, wondering about the vastness of the universe and his place in it.",
+    "comp": "",
+    "options": [
+      "Regularity",
+      "Consider",
+      "Deception",
+      "Jeopardy"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Contemplate</strong> (verb) – Consider, think about, ponder, reflect on, deliberate विचार करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>They argued for hours over what seemed a <strong>trivial</strong> matter, yet neither side was willing to concede.",
+    "comp": "",
+    "options": [
+      "Unimportant",
+      "Transmit",
+      "Commence",
+      "Continue"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Trivial</strong> (adjective) – Unimportant, insignificant, minor, petty, negligible तुच्छ",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The instructions were so <strong>straightforward</strong> that everyone could follow them without any confusion.",
+    "comp": "",
+    "options": [
+      "Uncomplicated",
+      "Makeshift",
+      "Strength",
+      "Provisional"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Straightforward</strong> (adjective) – Simple, easy, clear-cut, uncomplicated सीधा",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The police were able to <strong>shield</strong> the witnesses from any harm during the investigation.",
+    "comp": "",
+    "options": [
+      "Oversight",
+      "Evade",
+      "Defend",
+      "Accountability"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>C) Shield</strong> (verb) – Protect, safeguard, defend, guard रक्षा करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>His <strong>outright</strong> denial of the accusations left everyone in shock.",
+    "comp": "",
+    "options": [
+      "Recluse",
+      "Complete",
+      "Weakness",
+      "Disability"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Outright</strong> (adjective) – Complete, total, absolute, unqualified पूरी तरह से",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The view from the mountaintop was a <strong>sheer</strong> display of nature's beauty.",
+    "comp": "",
+    "options": [
+      "Easy",
+      "Simple",
+      "Plain",
+      "Pure"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>D) Sheer</strong> (adjective) – Pure, absolute, total, complete पूर्ण",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The bridge was built using <strong>robust</strong> materials to ensure it could withstand harsh weather conditions.",
+    "comp": "",
+    "options": [
+      "Elaborate",
+      "Astonished",
+      "Strong",
+      "Complex"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>C) Robust</strong> (adjective) – Strong, sturdy, powerful, reliable मजबूत",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>Due to an unfortunate <strong>oversight</strong>, the document was not submitted on time.",
+    "comp": "",
+    "options": [
+      "Proactive",
+      "Supervision",
+      "Deliberation",
+      "Transition"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Oversight</strong> (noun) – Supervision, monitoring, management, regulation निगरानी",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>She is known for her <strong>diligent</strong> work ethic, always paying attention to the smallest details.",
+    "comp": "",
+    "options": [
+      "Hard-working",
+      "Inspired",
+      "Afflicted",
+      "Induced"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Diligent</strong> (adjective) – Hard-working, meticulous, careful, conscientious परिश्रमी",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The factory emitted <strong>toxic</strong> fumes, which posed a threat to the nearby residents' health.",
+    "comp": "",
+    "options": [
+      "Amazed",
+      "Fraudulent",
+      "Harmful",
+      "Counterfeit"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>C) Toxic</strong> (adjective) – Harmful, poisonous, dangerous, damaging विषैला",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>It was a <strong>prudent</strong> decision to save money for emergencies rather than spend it impulsively.",
+    "comp": "",
+    "options": [
+      "Wise",
+      "Invite",
+      "Beseech",
+      "Encourage"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>A) Prudent</strong> (adjective) – Wise, sensible, careful, cautious विवेकपूर्ण",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the highlighted word.</strong></p> <p>The army was able to <strong>vanquish</strong> the enemy forces after a long and difficult battle.",
+    "comp": "",
+    "options": [
+      "Envisage",
+      "Defeat",
+      "Overarching",
+      "Unimaginative"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>B) Vanquish</strong> (verb) – Defeat, conquer, overcome, subdue पराजित करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>Parents naturally <ins><strong>wire</strong> </ins>their children to recognize emotions through daily interactions.",
+    "comp": "",
+    "options": [
+      "Confused",
+      "Delayed",
+      "Distracted",
+      "Trained"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym: Trained</strong> (verb) – Taught, conditioned, drilled (प्रशिक्षित)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The audience erupted in <ins><strong>applause</strong> </ins>as the performer took a graceful bow.",
+    "comp": "",
+    "options": [
+      "Criticism",
+      "Admiration",
+      "Recognition",
+      "Clapping"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym: Criticism</strong> (noun) – Disapproval, censure, condemnation. आलोचना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>He had climbed every <ins><strong>rung</strong> </ins>of the corporate ladder with hard work and dedication.",
+    "comp": "",
+    "options": [
+      "Base",
+      "Level",
+      "Fall",
+      "Decline"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Synonym: Level</strong> (noun) – Stage, rank, position (स्तर)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The <ins><strong>distant</strong> </ins>mountains looked hazy under the golden hues of the sunset.",
+    "comp": "",
+    "options": [
+      "Far",
+      "Remote",
+      "Nearby",
+      "Aloof"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym: Nearby</strong> (adjective) – Close, adjacent, neighboring. नज़दीक",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>The river took a long <ins><strong>meander</strong> </ins>through the valley, creating beautiful curves.",
+    "comp": "",
+    "options": [
+      "Straight path",
+      "Rapid flow",
+      "Winding path",
+      "Direct route"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Synonym: Winding path</strong> (noun) – Curving, twisting route (टेढ़ा-मेढ़ा मार्ग)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>She maintained a <ins><strong>steady</strong> </ins>pace during the marathon, never slowing down.",
+    "comp": "",
+    "options": [
+      "Stable",
+      "Firm",
+      "Consistent",
+      "Unstable"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym: Unstable</strong> (adjective) – Wobbly, shaky, inconsistent. अस्थिर",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>The old printer was so <ins><strong>clunky</strong> </ins>that it took forever to produce a single page.",
+    "comp": "",
+    "options": [
+      "Smooth",
+      "Sleek",
+      "Efficient",
+      "Cumbersome"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym: Cumbersome</strong> (adjective) – Bulky, unwieldy, awkward (भारी-भरकम)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The old oak tree served as a <ins><strong>marker</strong> </ins>for the beginning of the hiking trail.",
+    "comp": "",
+    "options": [
+      "Sign",
+      "Erasure",
+      "Indicator",
+      "Milestone"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym: Erasure</strong> (noun) – Removal, deletion, obliteration. मिटाव",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>Her strong values <ins><strong>ground</strong> </ins>her in times of uncertainty and change.",
+    "comp": "",
+    "options": [
+      "Shaken",
+      "Rooted",
+      "Weakened",
+      "Destroyed"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Synonym: Rooted</strong> (verb) – Firmly established, fixed (जमा हुआ)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The new startup is finally gaining <ins><strong>traction</strong> </ins>with its innovative marketing strategy.",
+    "comp": "",
+    "options": [
+      "Decline",
+      "Progress",
+      "Momentum",
+      "Advancement"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym: Decline</strong> (noun) – Deterioration, regression, downfall. गिरावट",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the given underlined word.</strong></p> <p>The political <ins><strong>fallout</strong> </ins>from the scandal was severe, leading to several resignations.",
+    "comp": "",
+    "options": [
+      "Consequence",
+      "Abscond",
+      "Bombastic",
+      "Schematising"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Synonym:</strong> <strong>Consequence</strong> (noun) – A result or effect of an action or condition. परिणाम",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express antonym of the given underlined word.</strong></p> <p><ins><strong>Advocacy</strong> </ins>for environmental protection has increased significantly in recent years, with more people backing sustainable practices.",
+    "comp": "",
+    "options": [
+      "Rummage",
+      "Opposition",
+      "Proletariat",
+      "Chimera"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym</strong>: <strong>Opposition</strong> (noun) – Resistance or dissent, expressed in action or argument. विरोध",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the given underlined word.</strong></p> <p>The <ins><strong>repercussion</strong> </ins>of the new law was felt across various sectors, altering many operational procedures.",
+    "comp": "",
+    "options": [
+      "Mendicant",
+      "Consequences",
+      "Cadence",
+      "Metamorphosis"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Synonym:</strong> <strong>Consequences</strong> (noun) – Results or effects of an action or condition. परिणाम",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express antonym of the given underlined word.</strong></p> <p>The government's plan for the <ins><strong>repatriation</strong> </ins>of citizens stranded abroad due to the pandemic was executed efficiently.",
+    "comp": "",
+    "options": [
+      "Clemency",
+      "Dispensation",
+      "Emigration",
+      "Libel"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym</strong>: <strong>Emigration</strong> (noun) – The act of leaving one's own country to settle permanently in another. प्रवासन",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the given underlined word.</strong></p> <p>The <ins><strong>dire</strong> </ins>economic situation necessitated immediate intervention to prevent a total collapse.",
+    "comp": "",
+    "options": [
+      "Mnemonic",
+      "Sojourn",
+      "Austere",
+      "Severe"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym:</strong> <strong>Severe</strong> (adjective) – Very great; intense. कठोर",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express antonym of the given underlined word.</strong></p> <p>His <ins><strong>contempt</strong> </ins>for the opposing team was evident in his dismissive remarks during the press conference.",
+    "comp": "",
+    "options": [
+      "Respect",
+      "Parody",
+      "Capex",
+      "Cliché"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym</strong>: <strong>Respect</strong> (noun) – A feeling of deep admiration for someone or something elicited by their abilities, qualities, or achievements. सम्मान",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the given underlined word.</strong></p> <p>The <ins><strong>eradication</strong> </ins>of invasive species from the island has helped restore the native ecosystem.",
+    "comp": "",
+    "options": [
+      "Trait",
+      "Aspect",
+      "Feature",
+      "Elimination"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym:</strong> <strong>Elimination</strong> (noun) – The complete removal or destruction of something. निष्कासन",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express antonym of the given underlined word.</strong></p> <p>The museum's new exhibit will <ins><strong>exhibit</strong> </ins>rare artifacts from ancient civilizations next month.",
+    "comp": "",
+    "options": [
+      "Debacle",
+      "Antecedent",
+      "Concord",
+      "Conceal"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym</strong>: <strong>Conceal</strong> (verb) – Keep from sight; hide. छिपाना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express synonym of the given underlined word.</strong></p> <p>The plot of the novel begins to <ins><strong>unfold</strong> </ins>as the protagonist discovers a hidden family secret.",
+    "comp": "",
+    "options": [
+      "Develop",
+      "Topiary",
+      "Xenophobe",
+      "Embargo"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Synonym:</strong> <strong>Develop</strong> (verb) – Grow or cause to grow and become more mature, advanced, or elaborate. विकसित करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express antonym of the given underlined word.</strong></p> <p>Driving at high speeds in such foggy conditions is extremely <ins><strong>reckless</strong> </ins>and dangerous.",
+    "comp": "",
+    "options": [
+      "Sebnator",
+      "Dictator",
+      "Cautious",
+      "Sovereign"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym</strong>: <strong>Cautious</strong> (adjective) – (Of a person) careful to avoid potential problems or dangers. सावधान",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>Due to continuous rainfall, the river’s water level was <strong>diminishing</strong> steadily over the last few days.",
+    "comp": "",
+    "options": [
+      "Declining",
+      "Surmount",
+      "Assuage",
+      "Allocate"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Synonym</strong>: <strong>Declining</strong> (adjective) – Deteriorating, diminishing, weakening. घटता हुआ",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The <strong>prospect</strong> of a new job opportunity in a foreign country excited her beyond measure.",
+    "comp": "",
+    "options": [
+      "Impossibility",
+      "Elusive",
+      "Lavish",
+      "Excessive"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym:</strong> <strong>Impossibility</strong> (noun) – The state or fact of being impossible, unfeasibility, unlikelihood. असंभवता",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given phrase.</strong></p> <p><strong>Of late</strong>, she has been feeling more energetic and motivated to take on new challenges.",
+    "comp": "",
+    "options": [
+      "Tangible",
+      "Imaginary",
+      "Probe",
+      "Recently"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym</strong>: <strong>Recently</strong> (adverb) – Lately, in recent times, of late. हाल ही में",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The decision to invest in the startup came at an <strong>opportune</strong> moment, just before the market surged.",
+    "comp": "",
+    "options": [
+      "Happy",
+      "Untimely",
+      "Simple",
+      "Middling"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym:</strong> <strong>Untimely</strong> (adjective) – Occurring at an inconvenient or inappropriate time. असमय",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The professor's <strong>cerebral</strong> approach to solving complex problems made him highly respected in the academic world.",
+    "comp": "",
+    "options": [
+      "Resolve",
+      "Intellectual",
+      "Distress",
+      "Encroachment"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Synonym</strong>: <strong>Intellectual</strong> (adjective) – Brainy, scholarly, intelligent, academic. बौद्धिक",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>His <strong>prowess</strong> in mathematics earned him a scholarship to the best university in the country.",
+    "comp": "",
+    "options": [
+      "Reach",
+      "Daunt",
+      "Incompetence",
+      "Aspire"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym:</strong> <strong>Incompetence</strong> (noun) – Lack of ability or skill, ineptitude, unfitness. अक्षमता",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The salesman tried to <strong>bamboozle</strong> the customer by offering a product with hidden flaws",
+    "comp": "",
+    "options": [
+      "Bliss",
+      "Dearth",
+      "Deceive",
+      "Vile"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Synonym</strong>: <strong>Deceive</strong> (verb) – Mislead, trick, fool, cheat. धोखा देना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The <strong>immense</strong> beauty of the mountain range left everyone in awe during the hike.",
+    "comp": "",
+    "options": [
+      "Inspire",
+      "Varied",
+      "Stimulate",
+      "Tiny"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym:</strong> <strong>Tiny</strong> (adjective) – Very small, minute, diminutive. छोटा",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>His <strong>guile</strong> helped him outsmart his competitors and win the top prize in the contest.",
+    "comp": "",
+    "options": [
+      "Abundance",
+      "Complacent",
+      "Lousy",
+      "Cunning"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym</strong>: <strong>Cunning</strong> (noun) – Trickery, deceit, craftiness, cleverness. चालाकी",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The leader’s <strong>instrumental</strong> role in the negotiations helped secure a peaceful agreement.",
+    "comp": "",
+    "options": [
+      "Recourse",
+      "Insignificant",
+      "Imperial",
+      "Genteel"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym:</strong> <strong>Insignificant</strong> (adjective) – Too small or unimportant to be worth consideration, trivial. महत्वहीन",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The project faced <strong>adverse</strong> conditions due to unexpected weather changes.",
+    "comp": "",
+    "options": [
+      "Unfavorable",
+      "Advocate",
+      "Import",
+      "Worthlessness"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Advocate</strong> (noun) – Someone who publicly supports or recommends a particular cause or policy. समर्थक",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>Prolonged exposure to polluted air can have <strong>deleterious</strong> effects on one's health.",
+    "comp": "",
+    "options": [
+      "Brazenness",
+      "Proponent",
+      "Insolence",
+      "Beneficial"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym:</strong> <strong>Beneficial</strong> (adjective) – Resulting in good, advantageous. लाभदायक",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The quick actions of the firefighters <strong>scotched</strong> the spread of the wildfire.",
+    "comp": "",
+    "options": [
+      "Weight",
+      "Meaning",
+      "Stop",
+      "Solemnity"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Weight</strong> (noun) – Importance, seriousness, or influence. महत्व",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The soldier’s <strong>enduring</strong> bravery in battle made him a national hero.",
+    "comp": "",
+    "options": [
+      "Opponent",
+      "Foe",
+      "Temporary",
+      "Antagonist"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym:</strong> <strong>Temporary</strong> (adjective) – Lasting for a limited time. अस्थायी",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The recent economic downturn was just a <strong>blip</strong> in the otherwise steady growth of the company.",
+    "comp": "",
+    "options": [
+      "Approval",
+      "Fluctuation",
+      "Approbation",
+      "Commendation"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Approval</strong> (noun) – The action of officially agreeing to or accepting something. स्वीकृति",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>Climbing the steep mountain trail was an <strong>arduous</strong> task that tested the hikers' endurance.",
+    "comp": "",
+    "options": [
+      "Assertiveness",
+      "Docile",
+      "Easy",
+      "Confidence"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym:</strong> <strong>Easy</strong> (adjective) – Achieved without difficulty or effort. सरल",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The severity of the situation <strong>warrants</strong> immediate government intervention.",
+    "comp": "",
+    "options": [
+      "Slander",
+      "Vexed",
+      "Thorny",
+      "Necessitate"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Slander</strong> (noun) – The action of making false and damaging statements about someone. बदनामी",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The citizens raised a loud <strong>clamour</strong> against the new law, demanding its immediate repeal.",
+    "comp": "",
+    "options": [
+      "Platitude",
+      "Silence",
+      "Recuperating",
+      "Harbinger"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym:</strong> <strong>Silence</strong> (noun) – Complete absence of sound. मौन",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The artist painted the masterpiece in one intense moment of creative <strong>impulse</strong>.",
+    "comp": "",
+    "options": [
+      "Susceptible",
+      "Instinct",
+      "Uncomplicated",
+      "Unwavering"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Susceptible</strong> (adjective) – likely to be influenced or harmed by a particular thing. संवेदनशील",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The teacher’s praise was meant to <strong>spur</strong> students to put more effort into their studies.",
+    "comp": "",
+    "options": [
+      "Discourage",
+      "Impertinence",
+      "Insolence",
+      "Oblivion"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym:</strong> <strong>Discourage</strong> (verb) – To deprive of courage, hope, or confidence, dishearten. हतोत्साहित करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p><strong> </strong>After years of legal battles, the court's decision served as an <strong>exoneration </strong>for the accused, absolving him of all charges.",
+    "comp": "",
+    "options": [
+      "Vindication",
+      "Nuisance",
+      "Convocation",
+      "Ceremony"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Nuisance</strong> (noun) – Annoyance, irritation, bother, disturbance, inconvenience परेशानी पैदा करने वाला स्थिति",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p><strong>Q2. </strong>The jury's verdict of not guilty acted as an <strong>acquittal </strong>for the defendant, who walked out of the courtroom with a sense of exoneration.",
+    "comp": "",
+    "options": [
+      "Appropriately",
+      "Mimic",
+      "Auspicious",
+      "Exoneration"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Appropriately</strong> (adverb) – Suitably, properly, fittingly, correctly, aptly उचित ढंग से",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>The recent events <strong>underscore </strong>the urgent need for policy reform, highlighting the issues that can no longer be ignored.",
+    "comp": "",
+    "options": [
+      "Demean",
+      "Rhyme",
+      "Accentuate",
+      "Mockery"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Demean</strong> (verb) – Disgrace, degrade, belittle, devalue, debase अपमानित करना, नीचा करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>The investigative journalist's work aimed to <strong>expose </strong>the corruption within the government, revealing secrets that had been hidden from the public.",
+    "comp": "",
+    "options": [
+      "Unveil",
+      "Awe",
+      "Limited",
+      "Diminishing"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Awe</strong> (noun) – Admiration, respect, reverence, wonder, amazement आश्चर्य",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>The new regulations are more <strong>stringent </strong>than ever, imposing strict standards that all companies must now adhere to.",
+    "comp": "",
+    "options": [
+      "Privilege",
+      "Rigorous",
+      "Fetch",
+      "State"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Privilege</strong> (noun) – Advantage, benefit, entitlement, right, prerogative विशेषाधिकार",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted phrase</strong></p> <p><strong>Q6. </strong>The documentary aims to <strong>shine a light on </strong>the challenges faced by immigrants, elucidating aspects that many are unaware of.",
+    "comp": "",
+    "options": [
+      "Eminent",
+      "Illuminate",
+      "Attire",
+      "Convince"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Eminent</strong> (adjective) – Distinguished, renowned, prestigious, illustrious, notable प्रख्यात",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p><strong>Q7. </strong>The argument presented by the opposition was <strong>flimsy </strong>at best, lacking substantial evidence and easily dismantled by facts.",
+    "comp": "",
+    "options": [
+      "Confer",
+      "Concerned",
+      "Associated",
+      "Frail"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Confer</strong> (verb) – Bestow, grant, award, present, endow प्रदान करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p><strong>Q8. </strong>The international community's <strong>sanction </strong>of the peace treaty was a crucial step towards ending the conflict, granting official approval and support.",
+    "comp": "",
+    "options": [
+      "Vital",
+      "Overstated",
+      "Endorsement",
+      "Filthy"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Vital</strong> (adjective) – Fundamental, imperative, essential, critical, crucial, अत्यावश्यक",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p><strong>Q9. </strong>The investigation uncovered a <strong>conspiracy </strong>to overthrow the government, involving a complex scheme orchestrated by high-profile individuals.",
+    "comp": "",
+    "options": [
+      "Intrigue",
+      "Reluctant",
+      "Expose",
+      "Stringent"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Reluctant</strong> (adjective) – Unwilling, hesitant, resistant, disinclined, loath, अनिच्छुक",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p><strong>Q10. </strong>The legal dispute centered around the <strong>possession </strong>of the ancestral home, with both parties claiming ownership over the property.",
+    "comp": "",
+    "options": [
+      "Appalling",
+      "Sanitation",
+      "Belongings",
+      "Denial"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Appalling</strong> (adjective) – Horrible, dreadful, shocking, ghastly, horrendous, भयानक",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong> </p> <p>The researcher based her conclusions on the <strong>premise </strong>that climate change significantly affects weather patterns.",
+    "comp": "",
+    "options": [
+      "Commit",
+      "Hypothesis",
+      "Statehood",
+      "Alter"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Alter</strong> (verb) – Change, modify, adjust, vary, amend, revise बदलना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong> </p> <p>In his thesis, he <strong>cites </strong>several studies that support his argument about renewable energy.",
+    "comp": "",
+    "options": [
+      "Downgrade",
+      "Disappointing",
+      "Restoration",
+      "Reference"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Restoration</strong> (noun) – Revival, return, renewal, reestablishment बहाली",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong> </p> <p>Economists <strong>project </strong>that the unemployment rate will decrease over the next two years.",
+    "comp": "",
+    "options": [
+      "Abrogation",
+      "Hear",
+      "Forecast",
+      "Bench"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Bench</strong> (noun) – Panel of judges, tribunal, group of magistrates न्यायिक पीठ",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong> </p> <p>The contractor <strong>estimated </strong>that the renovation costs would be around $10,000.",
+    "comp": "",
+    "options": [
+      "Infiltration",
+      "Claim",
+      "Appraise",
+      "Given"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Given</strong> (preposition) – Considering, taking into account, keeping in mind देखते हुए",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong> </p> <p>The <strong>expansion </strong>of the urban area has led to more jobs and economic opportunities.",
+    "comp": "",
+    "options": [
+      "Enlargement",
+      "Proceedings",
+      "Adjudication",
+      "Influence"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Influence</strong> (verb) – Affect, sway, shape, direct प्रभावित करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong> </p> <p>The <strong>allocation </strong>of resources among the various departments was carefully planned to maximize efficiency.",
+    "comp": "",
+    "options": [
+      "Rigorous",
+      "Correctness",
+      "Demonstrate",
+      "Dispensation"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Demonstrate</strong> (verb) – Show, exhibit, display, illustrate; prove, validate, establish, determine दिखाना; साबित करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong> </p> <p>The stock market has been extremely <strong>volatile </strong>this week, with prices fluctuating widely.",
+    "comp": "",
+    "options": [
+      "Dedicated",
+      "Validity",
+      "Ultimately",
+      "Erratic"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Ultimately</strong> (adverb) – Finally, in the end, eventually अंततः",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong> </p> <p>The sudden <strong>disruption </strong>in the supply chain caused delays in manufacturing across the industry.",
+    "comp": "",
+    "options": [
+      "Maturity",
+      "Illustrate",
+      "Interference",
+      "Vignette"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Vignette</strong> (noun) – Sketch, brief description, illustration, portrayal, depiction छोटी कहानी या चित्रण",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong> </p> <p>The software development team worked hard to <strong>integrate </strong>the new database system seamlessly with the existing infrastructure.",
+    "comp": "",
+    "options": [
+      "Suite",
+      "Blend",
+      "Exemplify",
+      "Exploration"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Exploration</strong> (noun) – Investigation, examination, study, inquiry, probe अन्वेषण/ खोज",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong> </p> <p>In his <strong>haste </strong>to leave, he forgot his keys on the kitchen counter.",
+    "comp": "",
+    "options": [
+      "Brutality",
+      "Given",
+      "Urgency",
+      "Panoply"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Panoply</strong> (noun) – Array, range, collection; an extensive or impressive collection. संग्रह",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The <ins><strong>speculative</strong> </ins>nature of the investment made it too risky for conservative investors.",
+    "comp": "",
+    "options": [
+      "Accelerate",
+      "Certain",
+      "Clutch",
+      "Reveal"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym:</strong> <strong>Certain</strong> (adjective) – Sure, Definite, Reliable, Confident निश्चित",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>To <ins><strong>counteract</strong> </ins>the effects of inflation, the government introduced new economic policies.",
+    "comp": "",
+    "options": [
+      "Support",
+      "Forsake",
+      "Exceptional",
+      "Abandon"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym:</strong> <strong>Support</strong> (verb) – Assist, Help, Encourage, Promote समर्थन करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>She was <ins><strong>overly</strong> </ins>concerned about the results, which affected her ability to focus.",
+    "comp": "",
+    "options": [
+      "Loud",
+      "Distinct",
+      "Moderately",
+      "Cacophonous"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym:</strong> <strong>Moderately</strong> (adverb) – Reasonably, Slightly, Fairly, Adequately संयमित",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The <ins><strong>volatility</strong> </ins>of the stock market has made investors cautious about their decisions.",
+    "comp": "",
+    "options": [
+      "Mellifluous",
+      "Encapsulate",
+      "Allay",
+      "Stability"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym: Stability</strong> (noun) – Steadiness, Constancy, Balance, Firmness स्थिरता",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The central bank took measures to <ins><strong>stabilise</strong> </ins>the currency after its sudden decline.",
+    "comp": "",
+    "options": [
+      "Lanky",
+      "Destabilise",
+      "Altruistic",
+      "Licit"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym: Destabilise </strong>(verb) – Upset, Disrupt, Shake, Weaken अस्थिर करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>A financial <ins><strong>cushion</strong> </ins>is essential to protect against unexpected expenses.",
+    "comp": "",
+    "options": [
+      "Buffer",
+      "Risk",
+      "Liability",
+      "Burden"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Synonym: Buffer</strong> (noun) – Cushion, safeguard, protection, shield, barrier बफर",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>After months of growth, the company's profits are now <ins><strong>plateauing</strong></ins>, indicating a need for new strategies.",
+    "comp": "",
+    "options": [
+      "Accelerating",
+      "Declining",
+      "Leveling off",
+      "Fluctuating"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Synonym: Leveling off </strong>(noun) – Plateauing, stabilizing, flattening, stagnating, pausing स्थिर होना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>The company plans to <ins><strong>offset</strong> </ins>its carbon emissions by planting thousands of trees.",
+    "comp": "",
+    "options": [
+      "Increase",
+      "Aggravate",
+      "Ignore",
+      "Counterbalance"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym: Counterbalance </strong>(verb) – Offset, balance, neutralize, compensate, counteract प्रतिसंतुलन",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>The manager decided to <ins><strong>slacken</strong> </ins>the workload to prevent employee burnout.",
+    "comp": "",
+    "options": [
+      "Weaken",
+      "Strengthen",
+      "Intensify",
+      "Accelerate"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Synonym: Weaken </strong>(verb) – Slacken, reduce, diminish, lessen, soften कमजोर करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>Economists <ins><strong>anticipate</strong> </ins>a rise in interest rates by the end of the year.",
+    "comp": "",
+    "options": [
+      "Ignore",
+      "Overlook",
+      "Predict",
+      "Disregard"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Synonym: Predict</strong> (verb) – Anticipate, forecast, foresee, estimate, project पूर्वानुमान लगाना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p><strong>Q1. </strong>After months of denial, the politician had to <strong>concede</strong> that the policy had not worked as intended.",
+    "comp": "",
+    "options": [
+      "Surrender",
+      "Unambiguously",
+      "Verdict",
+      "Facilitate"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Facilitate</strong> (verb) – Aid, assist, help, support, ease सुगम बनाना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>Q2. The <strong>probe</strong> into the company's financial dealings revealed a complex web of deceit and corruption.",
+    "comp": "",
+    "options": [
+      "Unmindful",
+      "Search",
+      "Devotee",
+      "Demolition"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Demolition</strong> (noun) – Destruction, tearing down, razing, dismantling, wrecking ध्वंस",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>Q3. The scandal <strong>tarnished</strong> the reputation of the organization, leaving its credibility in question.",
+    "comp": "",
+    "options": [
+      "Reconciliation",
+      "Grievance",
+      "Triumphalism",
+      "Sully"
+    ],
+    "correct_option_id": 3,
+    "solution": "Tarnish (verb) – Discolor, stain, besmirch, sully, कलंकति करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>Q4. The harsh criticism did nothing but <strong>blunt</strong> her enthusiasm for the project, making her question her commitment.",
+    "comp": "",
+    "options": [
+      "Dampen",
+      "Template",
+      "Temptation",
+      "Yield"
+    ],
+    "correct_option_id": 0,
+    "solution": "Blunt (verb) – Dull, deaden, soften, dampen, reduce कम करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>Q5. With years of experience under his belt, he had a significant <strong>edge</strong> over his competitors in the race for the promotion.",
+    "comp": "",
+    "options": [
+      "Abandon",
+      "Superiority",
+      "Contest",
+      "Settle"
+    ],
+    "correct_option_id": 1,
+    "solution": "Edge (noun) – Advantage, lead, superiority, upper hand, ascendancy बढ़त",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>Q6.The community had to <strong>grapple</strong> with the aftermath of the natural disaster, facing challenges that tested their resilience and unity.",
+    "comp": "",
+    "options": [
+      "Trigger",
+      "Grievance",
+      "Seek",
+      "Struggle"
+    ],
+    "correct_option_id": 3,
+    "solution": "Grapple (with) (verb) – Struggle, wrestle, contend, deal with, tackle से जूझना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>Q7. Despite the temptation, she managed to <strong>keep at bay</strong> the urge to respond negatively and instead chose a more diplomatic route.",
+    "comp": "",
+    "options": [
+      "Malleable",
+      "Resist",
+      "Often",
+      "Unpredictable"
+    ],
+    "correct_option_id": 1,
+    "solution": "Keep at bay (phrase) – Hold off, fend off, keep away, repel, resist दूर रखना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p><strong>Q8. </strong>He was <strong>accused</strong> of embezzlement, a charge that shocked all who knew him and considered him a person of integrity.",
+    "comp": "",
+    "options": [
+      "Accentuate",
+      "Forge",
+      "Deploy",
+      "Impeach"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Deploy</strong> (verb) – Utilize, employ, use, apply, arrange तैनात करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>Q9. <strong>Racism</strong> remains a deep-rooted issue in society, leading to systemic inequalities and personal tragedies that call for urgent action.",
+    "comp": "",
+    "options": [
+      "Statecraft",
+      "Intolerance",
+      "Wisdom",
+      "Differences"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Differences</strong> (noun) – Discrepancies, variances, diversities, disparities, contrasts मतभेद",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p><strong>Q10. </strong>The village's ancient rituals were said to <strong>keep at bay</strong> evil spirits, ensuring peace and protection for its inhabitants.",
+    "comp": "",
+    "options": [
+      "Bereft",
+      "Harbour",
+      "Cheer",
+      "Repel"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Cheer</strong> (noun) – Joy, happiness, glee, delight, mirth खुशी",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>The new job will <ins><strong>entail</strong> </ins>frequent travel and long working hours.",
+    "comp": "",
+    "options": [
+      "Involve",
+      "Exclude",
+      "Prevent",
+      "Simplify"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Synonym: Involve</strong> (verb) – Include, require, entail, encompass.आवश्यक बनाना / शामिल होना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The <ins><strong>proponent</strong> </ins>of renewable energy gave a passionate speech about solar power benefits.",
+    "comp": "",
+    "options": [
+      "Opponent",
+      "Advocate",
+      "Champion",
+      "Defender"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym: Opponent</strong> (noun) – Adversary, rival, critic, foe (विरोधी).",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>After losing the match, his teammates offered words of <ins><strong>consolation</strong></ins>.",
+    "comp": "",
+    "options": [
+      "Disappointment",
+      "Frustration",
+      "Comfort",
+      "Anger"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Synonym: Comfort</strong> (noun) – Solace, consolation, relief, reassurance.सांत्वना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The sudden policy change could <ins><strong>upend</strong> </ins>the entire economic system.",
+    "comp": "",
+    "options": [
+      "Disrupt",
+      "Overturn",
+      "Stabilize",
+      "Destabilize"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym: Stabilize</strong> (verb) – Balance, steady, secure (स्थिर करना).",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined phrasal verb.</strong></p> <p>The government plans to<ins> <strong>ratchet up</strong></ins> security measures before the event.",
+    "comp": "",
+    "options": [
+      "Reduce",
+      "Intensify",
+      "Weaken",
+      "Relax"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Synonym: Intensify</strong> (verb) – Escalate, heighten, increase, strengthen.बढ़ाना / तेज़ करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>Small businesses <ins><strong>thrive</strong> </ins>in communities that support local products.",
+    "comp": "",
+    "options": [
+      "Prosper",
+      "Flourish",
+      "Boom",
+      "Decline"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym: Decline</strong> (verb) – Deteriorate, weaken, fail (गिरावट आना).",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>Overfishing has <ins><strong>depleted</strong> </ins>marine life in many coastal regions.",
+    "comp": "",
+    "options": [
+      "Replenish",
+      "Restore",
+      "Increase",
+      "Drain"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym: Drain</strong> (verb) – Use up, exhaust, sap, consume.घटाना / समाप्त करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The company decided to <ins><strong>shave</strong> </ins>10% off its operating costs to stay competitive.",
+    "comp": "",
+    "options": [
+      "Reduce",
+      "Increase",
+      "Trim",
+      "Decrease"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym: Increase</strong> (verb) – Raise, enhance, boost (बढ़ाना).",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>Historians <ins><strong>attribute</strong> </ins>the fall of the empire to internal corruption.",
+    "comp": "",
+    "options": [
+      "Blame",
+      "Ignore",
+      "Credit",
+      "Deny"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Synonym: Credit</strong> (verb) – Acknowledge, ascribe, assign, recognize.कारण बताना / जोड़ना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The bad news did little to <ins><strong>dampen</strong> </ins>their enthusiasm for the upcoming project.",
+    "comp": "",
+    "options": [
+      "Encourage",
+      "Lessen",
+      "Suppress",
+      "Discourage"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym: Encourage</strong> (verb) – Motivate, inspire, uplift (प्रोत्साहित करना).",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>His <strong>wayward</strong> behavior made it difficult for anyone to predict his next move, adding a layer of complexity to our plan.",
+    "comp": "",
+    "options": [
+      "Convey",
+      "Assent",
+      "Impermissible",
+      "Capricious"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Convey</strong> (verb) – Communicate, transmit, impart, relay, express सूचित करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>Heavy snowfall continued to <strong>impede</strong> traffic throughout the city, causing long delays for commuters.",
+    "comp": "",
+    "options": [
+      "Reconsideration",
+      "Hinder",
+      "Proviso",
+      "Seek"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Reconsideration</strong> (noun) – Review, re-examination, rethinking, reassessment पुनर्विचार",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>She clung <strong>stubbornly</strong> to her belief that the project would succeed, despite mounting evidence to the contrary.",
+    "comp": "",
+    "options": [
+      "Petition",
+      "Arise",
+      "Tenaciously",
+      "Address"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Petition</strong> (noun) – Appeal, request, plea, entreaty, supplication याचिका",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>His words were <strong>reassuring</strong>, providing a sense of comfort and hope amidst the uncertainty.",
+    "comp": "",
+    "options": [
+      "Aspect",
+      "Controversy",
+      "Comforting",
+      "Grant"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Aspect</strong> (noun) – Feature, facet, component, element, part पहलू",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>Her <strong>pessimistic</strong> outlook on the economy led her to make conservative investment choices.",
+    "comp": "",
+    "options": [
+      "Peculiar",
+      "Gloomy",
+      "Clothe",
+      "Withhold"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Peculiar</strong> (adjective) – Strange, unusual, uncommon, abnormal, atypical अजीब",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>The team began to <strong>anticipate</strong> challenges with the project, planning strategies to address them proactively.",
+    "comp": "",
+    "options": [
+      "Expect",
+      "Discretionary",
+      "Explicitly",
+      "Enabling"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Discretionary</strong> (adjective) – Optional, non-compulsory, elective, voluntary विवेकाधीन",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>There was a sense of <strong>readiness</strong> among the troops, each member prepared and eager for the mission ahead.",
+    "comp": "",
+    "options": [
+      "Advisability",
+      "Eagerness",
+      "Associated",
+      "Decline"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Advisability</strong> (noun) – Suitability, desirability, sensibleness, appropriateness सलाहकारिता",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>The unexpected good news did little to <strong>dampen</strong> her spirits, as she remained deeply affected by the earlier events.</p> <p>",
+    "comp": "",
+    "options": [
+      "Clause",
+      "Prohibit",
+      "Diminish",
+      "Discretion"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Clause</strong> (noun) – Provision, stipulation, requirement, condition धारा",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted word</strong></p> <p>His <strong>determination</strong> to finish the marathon was clear, pushing through the pain barrier to reach the finish line.",
+    "comp": "",
+    "options": [
+      "Abundant",
+      "Conflict",
+      "Amend",
+      "Conviction"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Abundant</strong> (adjective) – Plentiful, ample, copious, profuse प्रचुर",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>select the best express synonym of the highlighted phrase</strong></p> <p>The unresolved budget issue became the <strong>elephant in the room</strong> during the meeting, with everyone avoiding the topic.",
+    "comp": "",
+    "options": [
+      "The pleasant weather outside",
+      "The recent lottery win by one of the family members",
+      "The ongoing dispute over the inheritance",
+      "The delicious dinner that was prepared"
+    ],
+    "correct_option_id": 2,
+    "solution": "Elephant in the room (phrase) – A significant problem or issue that everyone is aware of but no one wants to discuss. बड़ी समस्या",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>Due to the public outcry, the government decided to <strong>rescind</strong> the controversial law.",
+    "comp": "",
+    "options": [
+      "Leafy",
+      "Cancelled",
+      "Green",
+      "Cut"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Synonym: Cancelled</strong> (verb) – Decide or announce that (a planned event) will not take place. रद्द किया",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>His heart was consumed by <strong>lust</strong>, an obsession so intense that it bordered on madness.",
+    "comp": "",
+    "options": [
+      "Aversion",
+      "Rational",
+      "Admired",
+      "Energetic"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym: Aversion</strong> (noun) – A strong dislike or disinclination, disliking, loathing. अरुचि",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>Many cultures have myths describing a <strong>doomsday</strong> that will bring about the end of the world.",
+    "comp": "",
+    "options": [
+      "Apocalypse",
+      "Evident",
+      "Infelicitous",
+      "Undeviating"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Synonym: Apocalypse</strong> (noun) – The complete final destruction of the world, as described in the biblical book of Revelation. प्रलय",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>She was <strong>determined</strong> to finish the marathon despite the pain, her steps unwavering even in the last grueling miles.",
+    "comp": "",
+    "options": [
+      "Discouraged",
+      "Inspired",
+      "Vacillating",
+      "Disappointed"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym: Vacillating</strong> (adjective) – Wavering between different opinions or actions; indecisive, fluctuating. अस्थिर",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>His mentor's advice left a deep <strong>imprint</strong> on his mind, guiding his decisions years later.",
+    "comp": "",
+    "options": [
+      "Terminate",
+      "Damage",
+      "Kill",
+      "Stamp"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym: Stamp</strong> (verb) – Impress a pattern or mark, especially an official one, on (a surface, object, or document) using an instrument. मोहर लगाना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The museum aimed to <strong>perpetuate</strong> the legacy of the artist by showcasing his works and personal artifacts.",
+    "comp": "",
+    "options": [
+      "Undivided",
+      "Discontinue",
+      "Ingress",
+      "Thorough"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym: Discontinue</strong> (verb) – To stop doing something; cease, end. बंद करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The biologist studied the <strong>carcass</strong> to understand more about the predator-prey dynamics in the area.",
+    "comp": "",
+    "options": [
+      "Abolish",
+      "Corpse",
+      "Chronic",
+      "Establish"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Synonym: Corpse</strong> (noun) – A dead body, especially of a human being rather than an animal. शव",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>They offered the guide's services <strong>gratis</strong>, a gesture of goodwill that pleasantly surprised the tourists.",
+    "comp": "",
+    "options": [
+      "Entire",
+      "Ambush",
+      "Incomplete",
+      "For a fee"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym: For a fee</strong> (phrase) – Requiring payment; not free. शुल्क के साथ",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The <strong>hatchling</strong> peeked out from under its shell, its tiny eyes blinking in the bright light for the first time.",
+    "comp": "",
+    "options": [
+      "Reluctant",
+      "Enthusiastic",
+      "Offspring",
+      "Obedient"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Synonym: Offspring</strong> (noun) – A person's child or children; an animal's young. संतान",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The child's eyes widened in <strong>wonder</strong> as the magician pulled a rabbit out of an empty hat.",
+    "comp": "",
+    "options": [
+      "Engagement",
+      "Stale",
+      "Indifference",
+      "Production"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym: Indifference</strong> (noun) – Lack of interest, concern, or sympathy. उदासीनता",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>She has a natural <ins><strong>flair</strong></ins> for languages, quickly picking up phrases and accents wherever she travels.",
+    "comp": "",
+    "options": [
+      "Skill",
+      "Discontented",
+      "Content",
+      "Evident"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Synonym: Skill</strong> (noun) – Ability, proficiency, expertise, talent, flair कौशल",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The lake appeared particularly <ins><strong>murky</strong></ins> after the storm, making it difficult to see the fish swimming below.",
+    "comp": "",
+    "options": [
+      "Dim",
+      "Hazy",
+      "Foggy",
+      "Bright"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym</strong>: <strong>Bright</strong> (adjective) – Full of light, shining, illuminated. उज्ज्वल<br> <strong>Dim</strong> (adjective) – Not bright or clear. मद्धम<br> <strong>Hazy</strong> (adjective) – Unclear, misty, foggy, cloudy. धुंधला<br> <strong>Foggy</strong> (adjective) – Filled with thick mist or low clouds. कोहरा भरा",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined phrasal verb.</strong></p> <p>Everyone decided to<ins> <strong>pitch in</strong></ins> and clean up the park after the festival, restoring its beauty by the afternoon.",
+    "comp": "",
+    "options": [
+      "Apparent",
+      "Visible",
+      "Noticeable",
+      "Contribute"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym: Contribute</strong> (verb) – Add to, give, pitch in, assist, support योगदान देना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>His comments were criticized as <ins><strong>derogatory</strong></ins>, leading to a heated debate about respect in public discourse.",
+    "comp": "",
+    "options": [
+      "Complimentary",
+      "Disrespectful",
+      "Insulting",
+      "Belittling"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym</strong>: <strong>Complimentary</strong> (adjective) – Expressing praise or admiration, flattering. प्रशंसात्मक<br> <strong>Disrespectful</strong> (adjective) – Showing lack of respect or courtesy. अनादरपूर्ण<br> <strong>Insulting</strong> (adjective) – Offensive, disrespectful. अपमानजनक<br> <strong>Belittling</strong> (adjective) – Dismissive, making someone or something seem less important. हीन करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>The sudden change in company policy left many employees <ins><strong>nonplussed</strong> </ins>and seeking clarification",
+    "comp": "",
+    "options": [
+      "Negligence",
+      "Carefulness",
+      "Bewildered",
+      "Effort"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Synonym: Bewildered</strong> (adjective) – Confused, perplexed, puzzled, baffled, nonplussed भ्रमित",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>She felt <ins><strong>indignant</strong> </ins>when she discovered that her project idea had been dismissed without consideration.",
+    "comp": "",
+    "options": [
+      "Furious",
+      "Resentful",
+      "Pleased",
+      "Angry"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym</strong>: <strong>Pleased</strong> (adjective) – Feeling or showing happiness and satisfaction. प्रसन्न<br> <strong>Furious</strong> (adjective) – Extremely angry, raging. क्रोधित<br> <strong>Resentful</strong> (adjective) – Feeling or expressing bitterness or indignation at having been treated unfairly. नाराज़<br> <strong>Angry</strong> (adjective) – Feeling or showing strong annoyance, displeasure, or hostility. क्रुद्ध",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>It was <ins><strong>expedient</strong> </ins>to take the highway instead of the scenic route during rush hour to save time.",
+    "comp": "",
+    "options": [
+      "Happy",
+      "Advantageous",
+      "Pleased",
+      "Fulfilled"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Synonym: Advantageous</strong> (adjective) – Beneficial, profitable, favorable, expedient, advantageous फायदेमंद",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>Despite his <ins><strong>timid</strong> </ins>nature, he gathered enough courage to speak up during the meeting.",
+    "comp": "",
+    "options": [
+      "Shy",
+      "Confident",
+      "Bashful",
+      "Nervous"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym</strong>: <strong>Confident</strong> (adjective) – Feeling or showing confidence in oneself; self-assured. आत्मविश्वासी<br> <strong>Shy</strong> (adjective) – Nervous or timid in the company of other people. शर्मीला<br> <strong>Bashful</strong> (adjective) – Reluctant to draw attention to oneself; shy. लज्जालु<br> <strong>Nervous</strong> (adjective) – Easily agitated or alarmed; tending to be anxious. चिंतित",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Synonym of the given underlined word.</strong></p> <p>Their relationship was <ins><strong>harmonious</strong></ins>, characterized by mutual respect and a pleasant atmosphere.",
+    "comp": "",
+    "options": [
+      "Heed",
+      "Persistence",
+      "Ignore",
+      "Peaceful"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym: Peaceful</strong> (adjective) – Calm, tranquil, serene, harmonious, placid शांत",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the best express Antonym of the given underlined word.</strong></p> <p>The loss of his lifelong friend filled him with deep <ins><strong>anguish</strong> </ins>that was difficult to articulate.",
+    "comp": "",
+    "options": [
+      "Joy",
+      "Pain",
+      "Suffering",
+      "Distress"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym</strong>: <strong>Joy</strong> (noun) – A feeling of great pleasure and happiness. आनंद<br> <strong>Pain</strong> (noun) – Physical suffering or discomfort caused by illness or injury. पीड़ा<br> <strong>Suffering</strong> (noun) – The state of undergoing pain, distress, or hardship. कष्ट<br> <strong>Distress</strong> (noun) – Extreme anxiety, sorrow, or pain. व्यथा",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>Sleep <ins><strong>deprivation</strong> </ins>can lead to serious health problems if not addressed.",
+    "comp": "",
+    "options": [
+      "Abundance",
+      "Lack",
+      "Luxury",
+      "Wealth"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Synonym: Lack</strong> (noun) – Shortage, deficiency. कमी",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The <ins><strong>fragile</strong> </ins>glass vase shattered into pieces when it fell from the table.",
+    "comp": "",
+    "options": [
+      "Delicate",
+      "Sturdy",
+      "Brittle",
+      "Sensitive"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym: Sturdy</strong> (adjective) – Strong, durable, tough, robust. (मजबूत)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The <ins><strong>indigenous</strong> </ins>tribes of the Amazon have deep knowledge of the rainforest.",
+    "comp": "",
+    "options": [
+      "Foreign",
+      "Imported",
+      "Alien",
+      "Native"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym: Native</strong> (adjective) – Local, original. मूल निवासी",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>Many species <ins><strong>adapt</strong> </ins>to changing environments to ensure their survival.",
+    "comp": "",
+    "options": [
+      "Resist",
+      "Adjust",
+      "Conform",
+      "Accommodate"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym: Resist</strong> (verb) – Oppose, reject, defy, withstand. (विरोध करना)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>Ignoring climate change will only <ins><strong>exacerbate</strong> </ins>global warming in the coming years.",
+    "comp": "",
+    "options": [
+      "Resolve",
+      "Ease",
+      "Worsen",
+      "Improve"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Synonym: Worsen</strong> (verb) – Deteriorate, escalate. बिगाड़ना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The stock market's <ins><strong>vagary</strong> </ins>makes it difficult to predict future trends.",
+    "comp": "",
+    "options": [
+      "Whim",
+      "Fluctuation",
+      "Predictability",
+      "Inconsistency"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym: Predictability</strong> (noun) – Certainty, consistency, reliability. (पूर्वानुमेयता)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>His <ins><strong>chronic</strong> </ins>back pain made it hard for him to work long hours.",
+    "comp": "",
+    "options": [
+      "Temporary",
+      "Occasional",
+      "Minor",
+      "Persistent"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Synonym: Persistent</strong> (adjective) – Continuous, unending. लगातार बना रहने वाला",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>There was a <ins><strong>stark</strong> </ins>difference between the luxurious palace and the nearby slums.",
+    "comp": "",
+    "options": [
+      "Clear",
+      "Harsh",
+      "Severe",
+      "Blurred"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym: Blurred</strong> (adjective) – Unclear, indistinct, fuzzy. (धुंधला)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The earthquake was a <ins><strong>cataclysm</strong> </ins>that left the entire city in ruins.",
+    "comp": "",
+    "options": [
+      "Disaster",
+      "Blessing",
+      "Miracle",
+      "Success"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Synonym: Disaster</strong> (noun) – Tragedy, devastation. आपदा",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>Children in war zones are especially <ins><strong>vulnerable</strong> </ins>to trauma and malnutrition.",
+    "comp": "",
+    "options": [
+      "Weak",
+      "Protected",
+      "Exposed",
+      "Defenseless"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym: Protected</strong> (adjective) – Safe, secure, shielded. (सुरक्षित)",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The organization will <strong>unveil</strong> its new initiative at the annual conference tomorrow.",
+    "comp": "",
+    "options": [
+      "Atrocious",
+      "Reveal",
+      "Austere",
+      "Callous"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Atrocious</strong> (adjective) – Horrifyingly wicked, of very poor quality. भयानक",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The company’s stock showed a significant <strong>rally</strong> after the announcement of new projects.",
+    "comp": "",
+    "options": [
+      "Articulate",
+      "Decline",
+      "Fatal",
+      "Severe"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym:</strong> <strong>Decline (noun):</strong> Decrease, reduction, drop, fall. गिरावट",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>To ease the tension, he tried to <strong>temper</strong> his tone during the discussion.",
+    "comp": "",
+    "options": [
+      "Moderate",
+      "Conspicuous",
+      "Exacerbate",
+      "Unnoticeable"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Conspicuous </strong>(adjective) – Easily seen or noticed, attracting attention, prominent, obvious.प्रकट",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The celebration was more <strong>subdued</strong> this year due to the recent natural disaster.",
+    "comp": "",
+    "options": [
+      "Relevance",
+      "Lethal",
+      "Salubrious",
+      "Intense"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Antonym:</strong> <strong>Intense (adjective):</strong> Strong, powerful, forceful, extreme. तीव्र",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>There was a slight <strong>deviation</strong> from the original plan, but the event was still successful.",
+    "comp": "",
+    "options": [
+      "Strengthen",
+      "Expand",
+      "Magnify",
+      "Divergence"
+    ],
+    "correct_option_id": 3,
+    "solution": "<strong>Strengthen</strong> (verb) – To make something stronger, to enhance, to reinforce. मजबूत करना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>Her progress in studies has been <strong>steady</strong>, showing consistent improvement every semester.",
+    "comp": "",
+    "options": [
+      "Incongruity",
+      "Excess",
+      "Unstable",
+      "Repetition"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Antonym:</strong> <strong>Unstable (adjective):</strong> Inconsistent, shaky, unsteady, irregular. अस्थिर",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The sudden <strong>reversal</strong> in weather conditions caught everyone off guard.",
+    "comp": "",
+    "options": [
+      "Tiresome",
+      "Attenuate",
+      "Turnaround",
+      "Intriguing"
+    ],
+    "correct_option_id": 2,
+    "solution": "<strong>Tiresome</strong> (adjective) – Causing one to feel bored or annoyed, tedious, monotonous, or wearying. उबाऊ",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The cost of living continues to <strong>mount</strong>, leaving many families struggling to make ends meet.",
+    "comp": "",
+    "options": [
+      "Decrease",
+      "Despise",
+      "Redundancy",
+      "Revere"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Antonym:</strong> <strong>Decrease (verb):</strong> Reduce, diminish, lessen, decline. घटना",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate synonym of the given word.</strong></p> <p>The government imposed strict measures to <strong>avert</strong> a potential financial crisis.",
+    "comp": "",
+    "options": [
+      "Prevent",
+      "Exhausting",
+      "Wearing",
+      "Dull"
+    ],
+    "correct_option_id": 0,
+    "solution": "<strong>Exhausting</strong> (adjective) – Making one feel very tired, tiring, draining. थकाऊ",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  },
+  {
+    "question": "<strong>Select the most appropriate Antonym of the given word.</strong></p> <p>The <strong>turbulence</strong> in the stock market caused investors to panic and withdraw their funds.",
+    "comp": "",
+    "options": [
+      "Abhor",
+      "Calm",
+      "Detest",
+      "Condemn"
+    ],
+    "correct_option_id": 1,
+    "solution": "<strong>Antonym:</strong> <strong>Calm (noun)</strong> – Peace, tranquility, quietness, serenity. शांति",
+    "marks": 2.0,
+    "section": "English Vocabulary",
+    "series_name": "The SSC Scholars Official"
+  }
+];
+        const sectionsData = [{"name": "English Vocabulary", "timer": 5400, "start": 0, "end": 199, "submitted": false, "time_left": 5400, "subsections": null}];
+        const marksPerQ = 2.0;
+        const negMarks = 0.5;
+        const totalDuration = 90;
+        const TEST_META = {"title": "ENG MADH VOCAB 17", "subject": "English", "mock": 17, "series_name": "The SSC Scholars Official"};
+        
+        class CBTExam {
+            constructor() {
+                this.questions = questions;
+                this.sections = sectionsData;
+                this.currentQuestion = 0;
+                this.answers = new Array(this.questions.length).fill(null);
+                this.markedForReview = new Array(this.questions.length).fill(false);
+                this.timeSpent = new Array(this.questions.length).fill(0);
+                this.isEnglish = true;
+                this.isSubmitted = false;
+                this.startTime = null;
+                this.lastQuestionTime = null;
+                this.mainTimer = null;
+                this.sectionTimer = null;
+                this.currentSection = this.sections ? 0 : null;
+                this.totalTimeLeft = totalDuration * 60;
+                
+                this.initElements();
+                this.setupWelcomeScreen();
+                this.setupBeforeUnload();
+            }
+            
+            initElements() {
+                this.els = {
+                    welcomeScreen: document.getElementById('welcomeScreen'),
+                    examContainer: document.getElementById('examContainer'),
+                    mainTimer: document.getElementById('mainTimer'),
+                    sectionBadge: document.getElementById('sectionBadge'),
+                    sectionName: document.getElementById('sectionName'),
+                    sectionTimer: document.getElementById('sectionTimer'),
+                    questionNum: document.getElementById('questionNum'),
+                    questionMarks: document.getElementById('questionMarks'),
+                    questionText: document.getElementById('questionText'),
+                    comprehension: document.getElementById('comprehension'),
+                    comprehensionText: document.getElementById('comprehensionText'),
+                    optionsList: document.getElementById('optionsList'),
+                    solutionBox: document.getElementById('solutionBox'),
+                    solutionStats: document.getElementById('solutionStats'),
+                    solutionText: document.getElementById('solutionText'),
+                    progressText: document.getElementById('progressText'),
+                    answeredCount: document.getElementById('answeredCount'),
+                    desktopNav: document.getElementById('desktopNav'),
+                    mobileNav: document.getElementById('mobileNav'),
+                    mobileNavGrid: document.getElementById('mobileNavGrid'),
+                    resultModal: document.getElementById('resultModal'),
+                    resultScore: document.getElementById('resultScore'),
+                    correctCount: document.getElementById('correctCount'),
+                    incorrectCount: document.getElementById('incorrectCount'),
+                    unattemptedCount: document.getElementById('unattemptedCount'),
+                    timeTaken: document.getElementById('timeTaken'),
+                    sectionResults: document.getElementById('sectionResults'),
+                    sectionResultsBody: document.getElementById('sectionResultsBody')
+                };
+            }
+            
+            setupWelcomeScreen() {
+                document.getElementById('startBtn').addEventListener('click', () => {
+                    this.els.welcomeScreen.classList.add('hidden');
+                    this.els.examContainer.classList.add('active');
+                    if (document.documentElement.requestFullscreen) {
+                        document.documentElement.requestFullscreen().catch(() => {});
+                    }
+                    setTimeout(() => this.startExam(), 100);
+                });
+            }
+            
+            setupBeforeUnload() {
+                window.addEventListener('beforeunload', (e) => {
+                    if (!this.isSubmitted) {
+                        e.preventDefault();
+                        e.returnValue = 'Your test is in progress. Are you sure you want to leave?';
+                        return e.returnValue;
+                    }
+                });
+            }
+            
+            startExam() {
+                this.startTime = Date.now();
+                this.lastQuestionTime = this.startTime;
+                this.createNavigator();
+                this.startMainTimer();
+                if (this.sections) {
+                    this.startSectionTimer();
+                    this.updateSectionInfo();
+                }
+                this.loadQuestion(0);
+                this.setupEventListeners();
+            }
+            
+            setupEventListeners() {
+                document.getElementById('engBtn').onclick = () => this.setLanguage(true);
+                document.getElementById('hinBtn').onclick = () => this.setLanguage(false);
+                document.getElementById('prevBtn').onclick = () => this.navigate(-1);
+                document.getElementById('nextBtn').onclick = () => this.navigate(1);
+                document.getElementById('reviewBtn').onclick = () => this.toggleReview();
+                document.getElementById('submitBtn').onclick = () => this.confirmSubmit();
+                document.getElementById('submitBtnDesktop').onclick = () => this.confirmSubmit();
+                document.getElementById('navigatorBtn').onclick = () => this.openMobileNav();
+                document.getElementById('closeNav').onclick = () => this.closeMobileNav();
+                document.getElementById('closeResult').onclick = () => this.closeResultModal();
+                document.getElementById('reviewAnswers').onclick = () => this.reviewAnswers();
+                document.getElementById('fullscreenBtn').onclick = () => this.toggleFullscreen();
+                document.getElementById('printAnswerKeyBtn').onclick = () => this.printAnswerKey();
+            }
+            
+            createNavigator() {
+                [this.els.desktopNav, this.els.mobileNavGrid].forEach(container => {
+                    container.innerHTML = '';
+                    this.questions.forEach((_, i) => {
+                        const btn = document.createElement('div');
+                        btn.className = 'nav-question';
+                        btn.textContent = i + 1;
+                        btn.onclick = () => this.goToQuestion(i);
+                        container.appendChild(btn);
+                    });
+                });
+            }
+            
+            extractText(html, isEng) {
+                if (!html) return '';
+                const temp = document.createElement('div');
+                temp.innerHTML = html;
+                
+                const langSpans = temp.querySelectorAll('span.eqt, span.hqt');
+                langSpans.forEach(span => {
+                    if ((isEng && span.classList.contains('hqt')) || 
+                        (!isEng && span.classList.contains('eqt'))) {
+                        span.style.display = 'none';
+                    } else {
+                        span.style.display = '';
+                    }
+                });
+                
+                return temp.innerHTML;
+            }
+            
+            getQuestionMarks(qIdx) {
+                if (!this.sections) return marksPerQ;
+                
+                for (const section of this.sections) {
+                    if (qIdx >= section.start && qIdx <= section.end) {
+                        if (section.subsections) {
+                            for (const subsec of section.subsections) {
+                                if (qIdx >= subsec.start && qIdx <= subsec.end) {
+                                    return subsec.marks_per_q;
+                                }
+                            }
+                        }
+                        return marksPerQ;
+                    }
+                }
+                return marksPerQ;
+            }
+            
+            loadQuestion(idx) {
+                if (this.currentQuestion !== idx) {
+                    const now = Date.now();
+                    this.timeSpent[this.currentQuestion] += (now - this.lastQuestionTime) / 1000;
+                    this.lastQuestionTime = now;
+                }
+                
+                this.currentQuestion = idx;
+                const q = this.questions[idx];
+                const qMarks = this.getQuestionMarks(idx);
+                
+                this.els.questionNum.textContent = `Question ${idx + 1} of ${this.questions.length}`;
+                this.els.questionMarks.textContent = `Marks: ${qMarks}`;
+                this.els.progressText.textContent = `Question ${idx + 1} of ${this.questions.length}`;
+                this.updateAnsweredCount();
+                this.updateNavigator();
+                this.updateNavigationButtons();
+                this.updateReviewButton();
+                
+                if (q.comp) {
+                    this.els.comprehension.style.display = 'block';
+                    this.els.comprehensionText.innerHTML = this.extractText(q.comp, this.isEnglish);
+                } else {
+                    this.els.comprehension.style.display = 'none';
+                }
+                
+                this.els.questionText.innerHTML = this.extractText(q.question, this.isEnglish);
+                this.loadOptions(q, idx);
+                
+                if (this.isSubmitted && q.solution) {
+                    const timeSpent = Math.round(this.timeSpent[idx]);
+                    const mins = Math.floor(timeSpent / 60);
+                    const secs = timeSpent % 60;
+                    const timeStr = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+                    
+                    this.els.solutionStats.innerHTML = `
+                        <span><i class="fas fa-clock"></i> Time: ${timeStr}</span>
+                        <span><i class="fas fa-check-circle"></i> Correct: ${String.fromCharCode(65 + q.correct_option_id)}</span>
+                    `;
+                    this.els.solutionText.innerHTML = this.extractText(q.solution, this.isEnglish);
+                    this.els.solutionBox.classList.add('show');
+                } else {
+                    this.els.solutionBox.classList.remove('show');
+                }
+                
+                // Render LaTeX in all updated elements
+                renderMath(this.els.questionText);
+                renderMath(this.els.comprehensionText);
+                renderMath(this.els.solutionText);
+            }
+            
+            loadOptions(q, qIdx) {
+                this.els.optionsList.innerHTML = '';
+                const userAnswer = this.answers[qIdx];
+                const correctAnswer = q.correct_option_id;
+                
+                if (!q.options || !Array.isArray(q.options)) return;
+                
+                q.options.forEach((opt, i) => {
+                    const div = document.createElement('div');
+                    let className = 'option';
+                    
+                    if (this.isSubmitted) className += ' submitted';
+                    if (userAnswer === i) className += ' selected';
+                    
+                    if (this.isSubmitted && correctAnswer !== undefined) {
+                        if (i === correctAnswer) {
+                            className += ' correct';
+                        } else if (userAnswer === i && userAnswer !== correctAnswer) {
+                            className += ' wrong';
+                        }
+                    }
+                    
+                    div.className = className;
+                    
+                    let indicator = '';
+                    if (this.isSubmitted && correctAnswer !== undefined) {
+                        if (i === correctAnswer) {
+                            indicator = '✓';
+                        } else if (userAnswer === i) {
+                            indicator = '✗';
+                        }
+                    } else if (userAnswer === i) {
+                        indicator = '✓';
+                    }
+                    
+                    div.innerHTML = `
+                        <div class="option-indicator">${indicator}</div>
+                        <div class="option-text">${this.extractText(opt, this.isEnglish)}</div>
+                    `;
+                    
+                    if (!this.isSubmitted) {
+                        div.onclick = () => this.selectOption(i, qIdx);
+                    }
+                    
+                    this.els.optionsList.appendChild(div);
+                });
+                // Render LaTeX in options
+                renderMath(this.els.optionsList);
+            }
+            
+            selectOption(optIdx, qIdx) {
+                if (this.isSubmitted) return;
+                this.answers[qIdx] = this.answers[qIdx] === optIdx ? null : optIdx;
+                this.loadOptions(this.questions[qIdx], qIdx);
+                this.updateAnsweredCount();
+                this.updateNavigator();
+            }
+            
+            toggleReview() {
+                if (this.isSubmitted) return;
+                this.markedForReview[this.currentQuestion] = !this.markedForReview[this.currentQuestion];
+                this.updateNavigator();
+                this.updateReviewButton();
+            }
+            
+            updateReviewButton() {
+                const btn = document.getElementById('reviewBtn');
+                if (this.markedForReview[this.currentQuestion]) {
+                    btn.classList.add('marked');
+                    btn.innerHTML = '<i class="fas fa-flag"></i> Marked';
+                } else {
+                    btn.classList.remove('marked');
+                    btn.innerHTML = '<i class="fas fa-flag"></i> Mark for Review';
+                }
+            }
+            
+            navigate(dir) {
+                const newIdx = this.currentQuestion + dir;
+                
+                if (this.isSubmitted) {
+                    if (newIdx >= 0 && newIdx < this.questions.length) {
+                        this.loadQuestion(newIdx);
+                    }
+                    return;
+                }
+                
+                if (this.sections) {
+                    const currentSection = this.sections[this.currentSection];
+                    if (newIdx < currentSection.start || newIdx > currentSection.end) {
+                        return;
+                    }
+                }
+                
+                if (newIdx >= 0 && newIdx < this.questions.length) {
+                    this.loadQuestion(newIdx);
+                }
+            }
+            
+            goToQuestion(idx) {
+                if (this.isSubmitted) {
+                    this.loadQuestion(idx);
+                    this.closeMobileNav();
+                    return;
+                }
+                
+                if (this.sections) {
+                    const currentSection = this.sections[this.currentSection];
+                    if (idx < currentSection.start || idx > currentSection.end) {
+                        return;
+                    }
+                }
+                
+                this.loadQuestion(idx);
+                this.closeMobileNav();
+            }
+            
+            updateNavigator() {
+                [this.els.desktopNav, this.els.mobileNavGrid].forEach(container => {
+                    const btns = container.querySelectorAll('.nav-question');
+                    btns.forEach((btn, i) => {
+                        btn.className = 'nav-question';
+                        
+                        if (i === this.currentQuestion) {
+                            btn.classList.add('current');
+                        } else if (this.isSubmitted) {
+                            if (this.answers[i] !== null && this.questions[i].correct_option_id !== undefined) {
+                                if (this.answers[i] === this.questions[i].correct_option_id) {
+                                    btn.classList.add('answered');
+                                } else {
+                                    btn.classList.add('wrong');
+                                }
+                            }
+                        } else {
+                            if (this.markedForReview[i]) {
+                                btn.classList.add('review');
+                            } else if (this.answers[i] !== null) {
+                                btn.classList.add('answered');
+                            }
+                            
+                            if (this.sections) {
+                                const currentSection = this.sections[this.currentSection];
+                                if (i < currentSection.start || i > currentSection.end) {
+                                    btn.classList.add('disabled');
+                                }
+                            }
+                        }
+                    });
+                });
+            }
+            
+            updateNavigationButtons() {
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                const reviewBtn = document.getElementById('reviewBtn');
+                
+                prevBtn.disabled = this.currentQuestion === 0;
+                nextBtn.disabled = this.currentQuestion === this.questions.length - 1;
+                
+                if (this.isSubmitted) {
+                    reviewBtn.style.display = 'none';
+                } else {
+                    reviewBtn.style.display = 'inline-flex';
+                }
+                
+                if (this.sections && !this.isSubmitted) {
+                    const currentSection = this.sections[this.currentSection];
+                    prevBtn.disabled = prevBtn.disabled || (this.currentQuestion === currentSection.start);
+                    nextBtn.disabled = nextBtn.disabled || (this.currentQuestion === currentSection.end);
+                }
+            }
+            
+            updateAnsweredCount() {
+                const count = this.answers.filter(a => a !== null).length;
+                this.els.answeredCount.textContent = count;
+            }
+            
+            setLanguage(isEng) {
+                this.isEnglish = isEng;
+                document.getElementById('engBtn').classList.toggle('active', isEng);
+                document.getElementById('hinBtn').classList.toggle('active', !isEng);
+                this.loadQuestion(this.currentQuestion);
+            }
+            
+            startMainTimer() {
+                this.mainTimer = setInterval(() => {
+                    this.totalTimeLeft--;
+                    if (this.totalTimeLeft <= 0) {
+                        clearInterval(this.mainTimer);
+                        this.submitTest();
+                        return;
+                    }
+                    const mins = Math.floor(this.totalTimeLeft / 60);
+                    const secs = this.totalTimeLeft % 60;
+                    this.els.mainTimer.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+                }, 1000);
+            }
+            
+            startSectionTimer() {
+                if (!this.sections) return;
+                
+                if (this.sectionTimer) clearInterval(this.sectionTimer);
+                
+                const section = this.sections[this.currentSection];
+                section.time_left = section.timer;
+                
+                this.sectionTimer = setInterval(() => {
+                    section.time_left--;
+                    const mins = Math.floor(section.time_left / 60);
+                    const secs = section.time_left % 60;
+                    this.els.sectionTimer.textContent = ` | ${mins}:${secs.toString().padStart(2, '0')}`;
+                    
+                    if (section.time_left <= 0) {
+                        clearInterval(this.sectionTimer);
+                        this.submitSection();
+                    }
+                }, 1000);
+            }
+            
+            updateSectionInfo() {
+                if (!this.sections) return;
+                const section = this.sections[this.currentSection];
+                this.els.sectionName.textContent = section.name;
+                this.els.sectionBadge.style.display = 'block';
+            }
+            
+            submitSection() {
+                if (!this.sections) return;
+                
+                const section = this.sections[this.currentSection];
+                section.submitted = true;
+                clearInterval(this.sectionTimer);
+                
+                const nextSectionIdx = this.currentSection + 1;
+                if (nextSectionIdx < this.sections.length) {
+                    this.currentSection = nextSectionIdx;
+                    this.startSectionTimer();
+                    this.updateSectionInfo();
+                    this.loadQuestion(this.sections[nextSectionIdx].start);
+                } else {
+                    this.submitTest();
+                }
+                
+                this.updateNavigator();
+            }
+            
+            confirmSubmit() {
+                if (this.sections) {
+                    const section = this.sections[this.currentSection];
+                    const unanswered = this.answers.slice(section.start, section.end + 1)
+                        .filter(a => a === null).length;
+                    
+                    let msg = unanswered > 0 
+                        ? `You have ${unanswered} unanswered questions in this section. Submit anyway?`
+                        : 'Submit this section?';
+                    
+                    if (confirm(msg)) this.submitSection();
+                } else {
+                    const unanswered = this.answers.filter(a => a === null).length;
+                    let msg = unanswered > 0 
+                        ? `You have ${unanswered} unanswered questions. Submit test?`
+                        : 'Submit test?';
+                    
+                    if (confirm(msg)) this.submitTest();
+                }
+            }
+            
+            submitTest() {
+                if (this.isSubmitted) return;
+                
+                const now = Date.now();
+                this.timeSpent[this.currentQuestion] += (now - this.lastQuestionTime) / 1000;
+                
+                this.isSubmitted = true;
+                clearInterval(this.mainTimer);
+                if (this.sectionTimer) clearInterval(this.sectionTimer);
+                
+                document.getElementById('submitBtn').style.display = 'none';
+                document.getElementById('submitBtnDesktop').style.display = 'none';
+                document.getElementById('reviewBtn').style.display = 'none';
+                
+                if (this.sections) {
+                    this.els.sectionBadge.style.display = 'none';
+                }
+                
+                const results = this.calculateResults();
+                this.showResults(results);
+                this.loadQuestion(this.currentQuestion);
+                this.updateNavigator();
+            }
+            
+            calculateResults() {
+                const timeTaken = Math.round((Date.now() - this.startTime) / 60000);
+                let correct = 0, incorrect = 0, unattempted = 0, score = 0;
+                
+                const sectionResults = [];
+                
+                if (this.sections) {
+                    for (const section of this.sections) {
+                        let secCorrect = 0, secIncorrect = 0, secUnattempted = 0, secScore = 0;
+                        const subsecResults = [];
+                        
+                        if (section.subsections) {
+                            for (const subsec of section.subsections) {
+                                let subCorrect = 0, subIncorrect = 0, subUnattempted = 0, subScore = 0;
+                                
+                                for (let i = subsec.start; i <= subsec.end; i++) {
+                                    const userAns = this.answers[i];
+                                    const correctAns = this.questions[i].correct_option_id;
+                                    
+                                    if (userAns === null) {
+                                        subUnattempted++;
+                                    } else if (correctAns !== undefined && userAns === correctAns) {
+                                        subCorrect++;
+                                        subScore += subsec.marks_per_q;
+                                    } else {
+                                        subIncorrect++;
+                                        subScore -= negMarks;
+                                    }
+                                }
+                                
+                                subsecResults.push({
+                                    name: subsec.name,
+                                    attempted: subCorrect + subIncorrect,
+                                    correct: subCorrect,
+                                    incorrect: subIncorrect,
+                                    unattempted: subUnattempted,
+                                    score: Math.max(0, subScore)
+                                });
+                                
+                                secCorrect += subCorrect;
+                                secIncorrect += subIncorrect;
+                                secUnattempted += subUnattempted;
+                                secScore += subScore;
+                            }
+                        } else {
+                            for (let i = section.start; i <= section.end; i++) {
+                                const userAns = this.answers[i];
+                                const correctAns = this.questions[i].correct_option_id;
+                                
+                                if (userAns === null) {
+                                    secUnattempted++;
+                                } else if (correctAns !== undefined && userAns === correctAns) {
+                                    secCorrect++;
+                                    secScore += marksPerQ;
+                                } else {
+                                    secIncorrect++;
+                                    secScore -= negMarks;
+                                }
+                            }
+                        }
+                        
+                        sectionResults.push({
+                            name: section.name,
+                            attempted: secCorrect + secIncorrect,
+                            correct: secCorrect,
+                            incorrect: secIncorrect,
+                            unattempted: secUnattempted,
+                            score: Math.max(0, secScore),
+                            subsections: subsecResults.length > 0 ? subsecResults : null
+                        });
+                        
+                        correct += secCorrect;
+                        incorrect += secIncorrect;
+                        unattempted += secUnattempted;
+                        score += secScore;
+                    }
+                } else {
+                    this.questions.forEach((q, i) => {
+                        const userAns = this.answers[i];
+                        const correctAns = q.correct_option_id;
+                        
+                        if (userAns === null) {
+                            unattempted++;
+                        } else if (correctAns !== undefined && userAns === correctAns) {
+                            correct++;
+                            score += marksPerQ;
+                        } else {
+                            incorrect++;
+                            score -= negMarks;
+                        }
+                    });
+                }
+                
+                return {
+                    score: Math.max(0, score),
+                    correct,
+                    incorrect,
+                    unattempted,
+                    timeTaken,
+                    sectionResults: sectionResults.length > 0 ? sectionResults : null
+                };
+            }
+            
+            showResults(results) {
+                this.els.resultScore.textContent = `${results.score.toFixed(2)}/${this.questions.length * marksPerQ}`;
+                this.els.correctCount.textContent = results.correct;
+                this.els.incorrectCount.textContent = results.incorrect;
+                this.els.unattemptedCount.textContent = results.unattempted;
+                this.els.timeTaken.textContent = results.timeTaken;
+                
+                if (results.sectionResults) {
+                    this.els.sectionResults.style.display = 'block';
+                    this.els.sectionResultsBody.innerHTML = '';
+                    
+                    results.sectionResults.forEach(section => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td><strong>${section.name}</strong></td>
+                            <td>${section.attempted}</td>
+                            <td>${section.correct}</td>
+                            <td>${section.incorrect}</td>
+                            <td><strong>${section.score.toFixed(2)}</strong></td>
+                        `;
+                        this.els.sectionResultsBody.appendChild(row);
+                        
+                        if (section.subsections) {
+                            section.subsections.forEach(subsec => {
+                                const subRow = document.createElement('tr');
+                                subRow.className = 'subsection-row';
+                                subRow.innerHTML = `
+                                    <td>${subsec.name}</td>
+                                    <td>${subsec.attempted}</td>
+                                    <td>${subsec.correct}</td>
+                                    <td>${subsec.incorrect}</td>
+                                    <td>${subsec.score.toFixed(2)}</td>
+                                `;
+                                this.els.sectionResultsBody.appendChild(subRow);
+                            });
+                        }
+                    });
+                } else {
+                    this.els.sectionResults.style.display = 'none';
+                }
+                
+                this.els.resultModal.classList.add('show');
+            }
+            
+            closeResultModal() {
+                this.els.resultModal.classList.remove('show');
+            }
+            
+            reviewAnswers() {
+                this.closeResultModal();
+                this.loadQuestion(0);
+            }
+            
+            toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                } else if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+
+            printAnswerKey() {
+                const meta = (typeof TEST_META !== 'undefined') ? TEST_META : {title: 'CBT Exam', subject: ''};
+                let correct = 0, incorrect = 0, unattempted = 0;
+                let rows = '';
+                this.questions.forEach((q, i) => {
+                    const userAns = this.answers[i];
+                    const correctAns = q.correct_option_id;
+                    const isUnattempted = (userAns === null || userAns === undefined);
+                    const isWrong = !isUnattempted && userAns !== correctAns;
+                    if (isUnattempted) { unattempted++; }
+                    else if (!isWrong) { correct++; return; }
+                    else { incorrect++; }
+                    if (!isUnattempted && !isWrong) return;
+                    const qText = this.extractText(q.question, true);
+                    const correctText = (correctAns !== undefined && q.options[correctAns]) ? this.extractText(q.options[correctAns], true) : '';
+                    const yourText = (!isUnattempted && q.options[userAns]) ? this.extractText(q.options[userAns], true) : 'Not Attempted';
+                    const solText = q.solution ? this.extractText(q.solution, true) : '';
+                    rows += `
+                        <div class="pk-q">
+                            <div class="pk-q-head">
+                                <span class="pk-q-num">Q${i + 1}</span>
+                                <span class="pk-q-status ${isUnattempted ? 'pk-skip' : 'pk-wrong'}">${isUnattempted ? 'Skipped' : 'Wrong'}</span>
+                            </div>
+                            <div class="pk-q-body">${qText}</div>
+                            <div class="pk-ans-line pk-wrong-line"><b>Your answer:</b> ${yourText}</div>
+                            <div class="pk-ans-line pk-correct-line"><b>Correct answer:</b> ${correctText}</div>
+                            ${solText ? `<div class="pk-sol"><div class="pk-sol-label"><i class="fas fa-lightbulb"></i> Solution</div>${solText}</div>` : ''}
+                        </div>`;
+                });
+                const scoreEl = document.getElementById('resultScore');
+                const win = window.open('', '_blank');
+                win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Answer Key - ${meta.title}</title>
+                <style>
+                    body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#1f2937;padding:24px;max-width:900px;margin:0 auto;}
+                    h1{color:#1e40af;font-size:20px;border-bottom:2px solid #1e40af;padding-bottom:10px;}
+                    .pk-meta{color:#6b7280;font-size:13px;margin-bottom:20px;}
+                    .pk-q{border:1px solid #d1d5db;border-radius:8px;padding:16px;margin-bottom:14px;page-break-inside:avoid;}
+                    .pk-q-head{display:flex;justify-content:space-between;margin-bottom:8px;}
+                    .pk-q-num{font-weight:700;color:#1e40af;}
+                    .pk-q-status{font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;}
+                    .pk-wrong{background:#fee2e2;color:#dc2626;}
+                    .pk-skip{background:#fef3c7;color:#d97706;}
+                    .pk-q-body{margin-bottom:10px;}
+                    .pk-ans-line{margin-bottom:6px;font-size:14px;}
+                    .pk-wrong-line b{color:#dc2626;}
+                    .pk-correct-line b{color:#059669;}
+                    .pk-sol{background:#f9fafb;border-left:3px solid #1e40af;padding:10px 14px;margin-top:10px;border-radius:4px;font-size:13px;}
+                    .pk-sol-label{font-weight:700;color:#1e40af;margin-bottom:6px;}
+                    @media print { body{padding:0;} .pk-q{page-break-inside:avoid;} }
+                </style></head><body>
+                <h1>${meta.title} &ndash; Review Sheet (Wrong &amp; Skipped Only)</h1>
+                <div class="pk-meta">Score: ${scoreEl ? scoreEl.textContent : ''} &nbsp;|&nbsp; Correct: ${correct} &nbsp;|&nbsp; Incorrect: ${incorrect} &nbsp;|&nbsp; Unattempted: ${unattempted}</div>
+                ${rows || '<p>No wrong or skipped questions. Great job!</p>'}
+                </body></html>`);
+                win.document.close();
+                setTimeout(() => { win.focus(); win.print(); }, 400);
+            }
+
+            openMobileNav() {
+                this.els.mobileNav.classList.add('open');
+            }
+            
+            closeMobileNav() {
+                this.els.mobileNav.classList.remove('open');
+            }
+        }
+        
+        // ── KaTeX auto-render helper ──────────────────────────────────────
+        // Renders any LaTeX found in an element after innerHTML is set.
+        // Handles: \(...\)  \[...\]  $...$  $$...$$
+        function renderMath(el) {
+            if (!el || typeof renderMathInElement === 'undefined') return;
+            try {
+                renderMathInElement(el, {
+                    delimiters: [
+                        {left: '$$',  right: '$$',  display: true},
+                        {left: '\\[', right: '\\]', display: true},
+                        {left: '$',   right: '$',   display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                    ],
+                    throwOnError: false,
+                    strict: false,
+                });
+            } catch(e) {}
+        }
+
+        // ── Zoom controls + Question Palette toggle (added) ────────────────
+        document.addEventListener('DOMContentLoaded', () => {
+            const ZOOM_MIN = 0.7, ZOOM_MAX = 1.6, ZOOM_STEP = 0.1;
+            let zoomLevel = 1;
+            const card = document.querySelector('.question-card');
+            const zoomDisplay = document.getElementById('zoomLevelDisplay');
+
+            function applyZoom() {
+                if (card) {
+                    card.style.zoom = zoomLevel;          // Chrome / Edge / most mobile browsers
+                    card.style.transform = 'scale(' + zoomLevel + ')'; // fallback for browsers w/o zoom support
+                }
+                if (zoomDisplay) zoomDisplay.textContent = Math.round(zoomLevel * 100) + '%';
+            }
+
+            const zoomInBtn = document.getElementById('zoomInBtn');
+            const zoomOutBtn = document.getElementById('zoomOutBtn');
+            if (zoomInBtn) {
+                zoomInBtn.onclick = () => {
+                    zoomLevel = Math.min(ZOOM_MAX, +(zoomLevel + ZOOM_STEP).toFixed(2));
+                    applyZoom();
+                };
+            }
+            if (zoomOutBtn) {
+                zoomOutBtn.onclick = () => {
+                    zoomLevel = Math.max(ZOOM_MIN, +(zoomLevel - ZOOM_STEP).toFixed(2));
+                    applyZoom();
+                };
+            }
+
+            const paletteBtn = document.getElementById('togglePaletteBtn');
+            const sidebar = document.querySelector('.navigator-sidebar');
+            if (paletteBtn && sidebar) {
+                paletteBtn.onclick = () => {
+                    sidebar.classList.toggle('collapsed');
+                    paletteBtn.classList.toggle('active-hide');
+                };
+            }
+        });
+
+        // Initialize the exam
+        document.addEventListener('DOMContentLoaded', () => {
+            new CBTExam();
+        });
+    </script>
+</body>
+</html>
